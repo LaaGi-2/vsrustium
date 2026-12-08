@@ -10,8 +10,12 @@ use gpui::{AnyElement, Context, Modifiers, MouseButton, MouseDownEvent, Task, Wi
 use serde_json::{Value, json};
 
 use super::Workbench;
+<<<<<<< Updated upstream
 use super::model_events::Cursor;
 use crate::editor::Reveal;
+=======
+use super::editor_view::monospace_font;
+>>>>>>> Stashed changes
 use crate::commands::Outcome;
 use crate::editor::injected_text::{InjectedText, InjectionOwner, WrapWidth};
 use crate::editor::{OpenEditor, Position, TextDocument, char_column, utf16_column};
@@ -436,7 +440,11 @@ impl Workbench {
         let size = self.suggest_setting(editor, "editor.inlayHints.fontSize").as_f64().unwrap_or(0.) as f32;
         let font_size = if size < 5. || size > editor_font_size { editor_font_size } else { size };
         let family = self.suggest_setting(editor, "editor.inlayHints.fontFamily");
+<<<<<<< Updated upstream
         let family = family.as_str().filter(|family| !family.is_empty()).unwrap_or(self.editor_font_family(editor)).to_owned();
+=======
+        let family = family.as_str().filter(|family| !family.is_empty()).unwrap_or(monospace_font()).to_owned();
+>>>>>>> Stashed changes
         let padding = self.suggest_setting(editor, "editor.inlayHints.padding") == json!(true);
         let maximum_length = self.suggest_setting(editor, "editor.inlayHints.maximumLength").as_u64().unwrap_or(43) as usize;
         HintLayout { font_size, editor_font_size, family, padding, maximum_length }

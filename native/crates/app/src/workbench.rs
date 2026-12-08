@@ -214,6 +214,8 @@ mod code_actions;
 mod code_lens;
 mod color_detector;
 mod inline_completions;
+mod copilot_chat;
+mod copilot_usage;
 mod language_detection;
 pub mod snippet_actions;
 mod emmet;
@@ -463,6 +465,8 @@ pub struct Workbench {
     disassembly_view: disassembly_view::DisassemblyView,
     color_detector: color_detector::ColorDetector,
     inline_completions: inline_completions::InlineCompletions,
+    copilot_usage: copilot_usage::CopilotUsageModal,
+    copilot_chat: copilot_chat::CopilotChat,
     language_detection: language_detection::LanguageDetection,
     rename: rename::Rename,
     links: links::Links,
@@ -542,6 +546,7 @@ pub struct Workbench {
     decorations: std::cell::RefCell<crate::decorations::Decorations>,
     quick_diffs: editor_view::quick_diff::QuickDiffs,
     pub(crate) github_clients: crate::main_thread_github::GitHubClients,
+    pub(crate) authentication: crate::main_thread_authentication::AuthenticationProviders,
     /// `contributes.commands` icons, for the view toolbars.
     pub command_icons: HashMap<String, crate::menus::CommandIcon>,
     pub submenu_icons: HashMap<crate::menus::MenuId, crate::menus::CommandIcon>,
@@ -551,6 +556,8 @@ pub struct Workbench {
     /// `MenuRegistry`.
     pub menus: Vec<crate::menus::MenuItem>,
     pub(crate) context_menu: Option<context_menu::ContextMenu>,
+    /// The activity bar's Accounts button, the anchor of its menu.
+    accounts_bounds: Rc<Cell<gpui::Bounds<gpui::Pixels>>>,
     /// The activity bar's Manage button, the anchor of its menu.
     manage_bounds: Rc<Cell<gpui::Bounds<gpui::Pixels>>>,
     /// Each view container title's `...`, the anchor of its menu.
@@ -723,6 +730,7 @@ impl Render for Workbench {
         let action_widget = if overlays_here { self.action_widget(window, cx) } else { None };
         let hover = if overlays_here { self.hover_widget(window, cx) } else { None };
         let dialog = if overlays_here { self.custom_dialog_widget(window, cx) } else { None };
+        let copilot_usage = if overlays_here { self.copilot_usage_widget(cx) } else { None };
         let accessible_view = self.accessible_view_widget(window, cx);
         self.schedule_menubar_update(window, cx);
         self.with_group(main_group, |workbench| workbench.sync_window_title(window));
@@ -754,6 +762,7 @@ impl Render for Workbench {
             .children(accessible_view)
             .children(context_menu)
             .children(dialog)
+            .children(copilot_usage)
             .children(action_widget)
             // Above the editor's deferred content widgets (priority 1), as the debug hover's eye button's "Click to expand".
             .children(hover.map(|hover| gpui::deferred(hover).with_priority(2)))
@@ -879,6 +888,8 @@ impl Workbench {
             disassembly_view: disassembly_view::DisassemblyView::new(cx),
             color_detector: Default::default(),
             inline_completions: Default::default(),
+            copilot_usage: Default::default(),
+            copilot_chat: copilot_chat::CopilotChat::new(cx),
             language_detection: Default::default(),
             rename: rename::Rename::new(cx),
             links: links::Links::default(),
@@ -939,6 +950,7 @@ impl Workbench {
             decorations: Default::default(),
             quick_diffs: Default::default(),
             github_clients: Default::default(),
+            authentication: Default::default(),
             command_icons: HashMap::new(),
             submenu_icons: HashMap::new(),
             webview_views: Default::default(),
@@ -946,6 +958,7 @@ impl Workbench {
             extension_editors: Vec::new(),
             menus: crate::menus::workbench_menus(),
             context_menu: None,
+            accounts_bounds: Rc::default(),
             manage_bounds: Rc::default(),
             container_more_bounds: Rc::default(),
             container_more_menu: None,
@@ -1011,6 +1024,9 @@ impl Workbench {
         crate::main_thread_commands::register_commands_documentation(&mut workbench);
         workbench.editors.disposed.settings = Some(workbench.settings.clone());
         workbench.register_workbench_actions();
+        workbench.register_authentication_commands();
+        workbench.register_copilot_usage_commands();
+        workbench.register_copilot_chat_commands();
         workbench.register_notebook_commands();
         workbench.update_cell_undo_redo_comparison_key();
         workbench.register_interactive_commands();
@@ -1509,6 +1525,7 @@ impl Workbench {
         }
         let side_bar_toggle = if self.side_bar_visible() { "layout-sidebar-left" } else { "layout-sidebar-left-off" };
         let layout_actions = [
+            ("comment-discussion", "Toggle AI Chat", "workbench.panel.chat"),
             ("layout", "Customize Layout...", "workbench.action.customizeLayout"),
             (side_bar_toggle, "Toggle Primary Side Bar", "workbench.action.toggleSidebarVisibility"),
             (if self.is_part_visible(layout::Part::Panel) { "layout-panel" } else { "layout-panel-off" }, "Toggle Panel", "workbench.action.togglePanel"),
@@ -1553,9 +1570,24 @@ impl Workbench {
             let global = self.title_bar_global_buttons("navigation", foreground, window, cx);
             actions.extend(global.into_iter().map(|(id, button)| title_item(actions_bar, &id, button, cx)));
         }
-        // titlebarPart.ts: with the activity bar on top or bottom, its global Manage action moves to the title bar.
-        // globalCompositeBar.ts `SimpleGlobalActivityActionViewItem`: a left mouse down opens MenuId.GlobalActivity below it.
+        // titlebarPart.ts: with the activity bar on top or bottom, its global Accounts and Manage actions move to the title bar.
+        // globalCompositeBar.ts `SimpleGlobalActivityActionViewItem`: a left mouse down opens its menu below it.
         if !auxiliary && self.compact_activity_bar_location().is_some() {
+            if self.accounts_visible() {
+                let accounts_title = self.accounts_hover_text();
+                let accounts = self.icon("account", 22., 16., foreground)
+                    .id("accounts-title")
+                    .cursor_pointer()
+                    .child(output_view::bounds_tracker(self.accounts_bounds.clone()))
+                    .child(self.hover_target("accounts-title", HoverContent::Text(accounts_title), HoverOptions::instant()))
+                    .on_mouse_down(MouseButton::Left, cx.listener(|workbench, _, window, cx| workbench.show_accounts_menu(workbench.accounts_bounds.get(), false, window, cx)))
+                    .on_click(cx.listener(|workbench, event: &ClickEvent, window, cx| {
+                        if event.is_keyboard() {
+                            workbench.show_accounts_menu(workbench.accounts_bounds.get(), false, window, cx);
+                        }
+                    }));
+                actions.push(title_item(actions_bar, "accounts", accounts, cx));
+            }
             let show_manage_menu = |workbench: &mut Self, window: &mut Window, cx: &mut Context<Self>| {
                 let context = workbench.key_context(window);
                 let actions = crate::menus::menu_actions(&workbench.menus, MenuId::GlobalActivity, &context);
@@ -1609,7 +1641,14 @@ impl Workbench {
                     .children((!auxiliary).then(|| self.custom_menubar(foreground, window, cx)).flatten().map(|menubar| div().absolute().left_0().top_0().h_full().opacity(opacity).child(menubar)))
                     .child(div().absolute().right_0().top_0().h_full().child(self.window_controls(foreground, background, window, cx)))
             })
+<<<<<<< Updated upstream
             .when(linux_controls, |bar| bar.child(div().absolute().right_0().top_0().h_full().opacity(opacity).child(self.window_controls(foreground, background, window, cx))))
+=======
+            // titlebarPart.ts off macOS and Windows: the menu bar at the left; the window manager draws the window controls.
+            .when(OS == Os::Linux, |bar| {
+                bar.children((!auxiliary).then(|| self.custom_menubar(foreground, window, cx)).flatten().map(|menubar| div().absolute().left_0().top_0().h_full().opacity(opacity).child(menubar)))
+            })
+>>>>>>> Stashed changes
             // titlebarpart.css `.titlebar-drag-region`: the bar drags the window and a double click runs the system's
             // title bar action; the no-drag parts stop the press before it gets here.
             .when(!cfg!(target_os = "linux"), |bar| {
@@ -1739,7 +1778,36 @@ impl Workbench {
             ))
             .map(|bar| self.with_bar_end_drop(bar, layout::Part::SideBar, cx))
             .on_mouse_down(MouseButton::Right, cx.listener(|workbench, event: &MouseDownEvent, window, cx| workbench.show_activity_bar_context_menu(event.position, window, cx)))
-            .child(self.action_bar("global-activity", true, div().child(self.action_bar_item("global-activity", "manage",
+            .child(self.action_bar(
+                "global-activity",
+                true,
+                div()
+                    .flex()
+                    .flex_col()
+                    .when(self.accounts_visible(), |bar| {
+                        let accounts_title = self.accounts_hover_text();
+                        let accounts = self.icon("account", 36., 24., self.activity_item_foreground("global-activity", "accounts", window, cx))
+                            .id("accounts")
+                            .role(gpui::Role::Button)
+                            .aria_label("Accounts")
+                            .cursor_pointer()
+                            .child(output_view::bounds_tracker(self.accounts_bounds.clone()))
+                            .child(self.hover_target("accounts", HoverContent::Text(accounts_title), hover))
+                            .on_mouse_down(MouseButton::Left, cx.listener(|workbench, _, window, cx| workbench.show_accounts_menu(workbench.accounts_bounds.get(), true, window, cx)))
+                            .on_click(cx.listener(|workbench, event: &ClickEvent, window, cx| {
+                                if event.is_keyboard() {
+                                    workbench.show_accounts_menu(workbench.accounts_bounds.get(), true, window, cx);
+                                }
+                            }))
+                            .on_a11y_action(gpui::accesskit::Action::Click, {
+                                let workbench = cx.entity().downgrade();
+                                move |_, window, cx| {
+                                    let _ = workbench.update(cx, |workbench, cx| workbench.show_accounts_menu(workbench.accounts_bounds.get(), true, window, cx));
+                                }
+                            });
+                        bar.child(self.action_bar_item("global-activity", "accounts", accounts, cx))
+                    })
+                    .child(self.action_bar_item("global-activity", "manage",
                 self.icon(self.manage_activity_icon(), 36., 24., self.activity_item_foreground("global-activity", "manage", window, cx))
                     .id("manage")
                     .role(gpui::Role::Button)

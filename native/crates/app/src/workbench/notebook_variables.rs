@@ -10,7 +10,7 @@ use gpui::{ClickEvent, Context, MouseButton, MouseDownEvent, Window, div, prelud
 use serde_json::{Value, json};
 
 use super::Workbench;
-use super::debug_view::{EXPRESSION_FONT, EXPRESSION_FONT_SIZE};
+use super::debug_view::EXPRESSION_FONT_SIZE;
 use super::hover::{HoverContent, HoverOptions};
 use crate::commands::Outcome;
 use crate::debug::session::Variable;
@@ -304,7 +304,7 @@ impl Workbench {
             if let Some(type_name) = element.type_name.clone().filter(|type_name| !type_name.is_empty()) {
                 name_label = name_label.child(self.hover_target(gpui::SharedString::from(format!("{key}/type")), HoverContent::Text(type_name), HoverOptions::mouse()));
             }
-            let label = div().flex().min_w_0().overflow_hidden().whitespace_nowrap().font_family(EXPRESSION_FONT).text_size(px(EXPRESSION_FONT_SIZE)).child(name_label).child(div().ml(px(6.)).text_color(color).overflow_hidden().text_ellipsis().child(value));
+            let label = div().flex().min_w_0().overflow_hidden().whitespace_nowrap().font_family(super::editor_view::monospace_font()).text_size(px(EXPRESSION_FONT_SIZE)).child(name_label).child(div().ml(px(6.)).text_color(color).overflow_hidden().text_ellipsis().child(value));
             let (toggled, menu_element) = (element.clone(), element.clone());
             let row = self.debug_row(key.clone(), depth, expandable.then_some(expanded), self.row_selected(&key), list_focused, cx).child(label);
             let row = row.on_click(cx.listener(move |workbench, _: &ClickEvent, _, cx| {

@@ -605,7 +605,11 @@ impl Workbench {
     /// diffEditorWidget.ts inline: the original editor up to its line numbers, scrolled with the embedded editor; a
     /// change's original lines face its deleted lines, and its added lines leave a gap below them.
     fn quick_diff_original_numbers(&self, original: &OpenEditor, embedded: &OpenEditor, diff: &diff::LinesDiff, height: f32, window: &mut Window) -> Div {
+<<<<<<< Updated upstream
         let metrics = EditorMetrics::measure(window, self.editor_font(original, window), original.document().lines.len(), LineNumbers::On);
+=======
+        let metrics = self.measure_metrics(window, original.document().lines.len(), LineNumbers::On, super::LINE_NUMBERS_MIN_CHARS);
+>>>>>>> Stashed changes
         let line_height = metrics.line_height;
         let added_below = |line: usize| diff.changes.iter().filter(|change| change.original.end - 1 == line).map(|change| change.modified.len()).sum::<usize>() as f32 * line_height;
         let scroll_top = embedded.scroll.top;
@@ -626,7 +630,11 @@ impl Workbench {
             .h_full()
             .relative()
             .overflow_hidden()
+<<<<<<< Updated upstream
             .font_family(metrics.font_family)
+=======
+            .font_family(self.editor_font_family(window))
+>>>>>>> Stashed changes
             .text_size(px(metrics.font_size))
             .line_height(px(line_height))
             .children(rows)

@@ -16,6 +16,13 @@ use crate::command_palette::locale_compare;
 use crate::contextkey::{Context, Expr};
 use crate::notifications::Severity;
 
+#[cfg(target_os = "macos")]
+pub const REVEAL_IN_OS_LABEL: &str = "Reveal in Finder";
+#[cfg(target_os = "windows")]
+pub const REVEAL_IN_OS_LABEL: &str = "Reveal in File Explorer";
+#[cfg(not(any(target_os = "macos", target_os = "windows")))]
+pub const REVEAL_IN_OS_LABEL: &str = "Open Containing Folder";
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[allow(clippy::enum_variant_names, reason = "upstream MenuId names")]
 pub enum MenuId {
@@ -719,10 +726,10 @@ const WORKBENCH_MENUS: &[Row] = &[
     // fileActions.contribution.ts and electron-browser/fileActions.contribution.ts `appendEditorTitleContextMenuItem`.
     (MenuId::EditorTitleContext, None, "copyFilePath", "Copy Path", "1_cutcopypaste", 0., Some("isFileSystemResource"), None),
     (MenuId::EditorTitleContext, None, "copyRelativeFilePath", "Copy Relative Path", "1_cutcopypaste", 0., Some("isFileSystemResource"), None),
-    (MenuId::EditorTitleContext, None, "revealFileInOS", "Reveal in Finder", "2_files", 0., Some("resourceScheme == 'file' || resourceScheme == 'vscode-userdata'"), Some("!multipleEditorsSelectedInGroup")),
+    (MenuId::EditorTitleContext, None, "revealFileInOS", REVEAL_IN_OS_LABEL, "2_files", 0., Some("resourceScheme == 'file' || resourceScheme == 'vscode-userdata'"), Some("!multipleEditorsSelectedInGroup")),
     // fileActions.contribution.ts: MenuId.OpenEditorsContext.
     (MenuId::OpenEditorsContext, None, "explorer.openToSide", "Open to the Side", "navigation", 10., Some("isFileSystemResource || resourceScheme == 'untitled'"), None),
-    (MenuId::OpenEditorsContext, None, "revealFileInOS", "Reveal in Finder", "navigation", 20., Some("resourceScheme == 'file' || resourceScheme == 'vscode-userdata'"), None),
+    (MenuId::OpenEditorsContext, None, "revealFileInOS", REVEAL_IN_OS_LABEL, "navigation", 20., Some("resourceScheme == 'file' || resourceScheme == 'vscode-userdata'"), None),
     (MenuId::OpenEditorsContext, None, "workbench.action.reopenWithEditor", "Reopen Editor With...", "1_open", 10., Some("activeEditorAvailableEditorIds && !groupFocusedInOpenEditors"), None),
     (MenuId::OpenEditorsContext, None, "copyFilePath", "Copy Path", "1_cutcopypaste", 10., Some("isFileSystemResource"), None),
     (MenuId::OpenEditorsContext, None, "copyRelativeFilePath", "Copy Relative Path", "1_cutcopypaste", 20., Some("isFileSystemResource"), None),
@@ -751,7 +758,7 @@ const WORKBENCH_MENUS: &[Row] = &[
     (MenuId::ExplorerContext, None, "compareSelected", "Compare Selected", "3_compare", 30., Some("!explorerResourceIsFolder && hasResource && listDoubleSelection"), None),
     // timeline.contribution.ts; the port's resource keys name `resourceSet` `hasResource`.
     (MenuId::ExplorerContext, None, "files.openTimeline", "Open Timeline", "4_timeline", 1., Some("hasResource && timelineHasProvider"), None),
-    (MenuId::ExplorerContext, None, "revealFileInOS", "Reveal in Finder", "navigation", 20., Some("resourceScheme == 'file' || resourceScheme == 'vscode-userdata'"), None),
+    (MenuId::ExplorerContext, None, "revealFileInOS", REVEAL_IN_OS_LABEL, "navigation", 20., Some("resourceScheme == 'file' || resourceScheme == 'vscode-userdata'"), None),
     // imageCarousel.contribution.ts `OpenImagesInCarouselFromExplorerAction`.
     (MenuId::ExplorerContext, None, "workbench.action.openImagesInCarousel", "Open in Images Preview", "navigation", 25., Some("config.imageCarousel.explorerContextMenu.enabled && (explorerResourceIsFolder || resourceExtname =~ /^\\.(png|jpg|jpeg|jpe|gif|webp|svg|bmp|ico|mp4|webm|mov)$/i)"), None),
     // externalTerminal.contribution.ts; the port has no remote, so the `vscode-remote` alternative is left out.

@@ -228,6 +228,7 @@ fn keys_define_a_keybinding_that_lands_in_keybindings_json(cx: &mut TestAppConte
     cx.simulate_keystrokes("enter");
     assert!(workbench.read_with(cx, |workbench, _| workbench.keybindings_editor.define.is_some()), "Enter opens the define widget");
     cx.simulate_keystrokes(&crate::keybindings::primary_keys("secondary-k secondary-j"));
+<<<<<<< Updated upstream
     let k_j = crate::keybindings::primary_keys("secondary-k secondary-j").replace('-', "+");
     assert_eq!(workbench.read_with(cx, |workbench, _| workbench.keybindings_editor.define.as_ref().unwrap().chords.clone()), parse_keybinding(&k_j));
     cx.simulate_keystrokes("enter");
@@ -235,11 +236,24 @@ fn keys_define_a_keybinding_that_lands_in_keybindings_json(cx: &mut TestAppConte
     let written = std::fs::read_to_string(&file).unwrap();
     assert!(written.contains(&format!("\"key\": \"{k_j}\"")) && written.contains("\"command\": \"workbench.action.clearCommandHistory\""), "{written}");
     assert_eq!(workbench.read_with(cx, |workbench, _| workbench.keybindings_editor.entries[0].row.keybinding.clone()), parse_keybinding(&k_j));
+=======
+    let expected_key = if matches!(crate::keybindings::OS, crate::keybindings::Os::Macintosh) { "cmd+k cmd+j" } else { "ctrl+k ctrl+j" };
+    assert_eq!(workbench.read_with(cx, |workbench, _| workbench.keybindings_editor.define.as_ref().unwrap().chords.clone()), parse_keybinding(expected_key));
+    cx.simulate_keystrokes("enter");
+    cx.run_until_parked();
+    let written = std::fs::read_to_string(&file).unwrap();
+    assert!(written.contains(&format!("\"key\": \"{expected_key}\"")) && written.contains("\"command\": \"workbench.action.clearCommandHistory\""), "{written}");
+    assert_eq!(workbench.read_with(cx, |workbench, _| workbench.keybindings_editor.entries[0].row.keybinding.clone()), parse_keybinding(expected_key));
+>>>>>>> Stashed changes
 
     // Cmd+Backspace (Delete outside macOS) removes it; the list keys move through the rows, Escape in the table closes the modal.
     cx.simulate_keystrokes(if matches!(crate::keybindings::OS, crate::keybindings::Os::Macintosh) { "cmd-backspace" } else { "delete" });
     cx.run_until_parked();
+<<<<<<< Updated upstream
     assert!(!std::fs::read_to_string(&file).unwrap().contains(&k_j));
+=======
+    assert!(!std::fs::read_to_string(&file).unwrap().contains(expected_key));
+>>>>>>> Stashed changes
     search(&workbench, "workbench.action", cx);
     workbench.update_in(cx, |workbench, window, cx| drop(workbench.execute_command("keybindings.editor.focusKeybindings", Vec::new(), window, cx)));
     cx.simulate_keystrokes("home down down up");

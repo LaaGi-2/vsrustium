@@ -362,7 +362,12 @@ fn issue_173325_equal_scan_code_is_not_v() {
     assert_ne!(parse_keybinding("ctrl+v"), parse_keybinding("ctrl+[Equal]"));
 }
 
+<<<<<<< Updated upstream
 /// The macOS table; Windows has `windows_default_table_binds_ctrl_keys`, Linux `linux_default_table_binds_ctrl_keys`.
+=======
+/// The macOS table; Windows has `windows_default_table_binds_ctrl_keys`, Linux has `linux_default_table_binds_ctrl_keys`.
+#[cfg(target_os = "macos")]
+>>>>>>> Stashed changes
 #[test]
 fn default_table_binds_the_editor_and_palette_keys() {
     let resolver = Resolver::new(super::default_keybindings_in(Os::Macintosh, &[]), vec![]);
@@ -376,6 +381,23 @@ fn default_table_binds_the_editor_and_palette_keys() {
     assert_eq!(command(&context(&[]), "shift+cmd+p"), "workbench.action.showCommands");
     assert_eq!(command(&context(&[("inQuickOpen", json!(true)), ("inFilesPicker", json!(true))]), "cmd+p"), "workbench.action.quickOpenNavigateNextInFilePicker");
     assert_eq!(resolver.resolve(&context(&[]), &[], chord("cmd+k")), Resolution::MoreChordsNeeded);
+}
+
+#[test]
+fn linux_default_table_binds_ctrl_keys() {
+    let resolver = Resolver::new(super::default_keybindings_in(Os::Linux, &[]), vec![]);
+    let editor = context(&[("textInputFocus", json!(true)), ("editorTextFocus", json!(true))]);
+    let command = |context: &HashMap<String, Value>, key: &str| match resolver.resolve(context, &[], chord(key)) {
+        Resolution::KbFound { command, .. } => command,
+        other => format!("{other:?}"),
+    };
+    assert_eq!(command(&context(&[]), "ctrl+shift+p"), "workbench.action.showCommands");
+    assert_eq!(command(&editor, "ctrl+c"), "editor.action.clipboardCopyAction");
+    assert_eq!(command(&editor, "ctrl+right"), "cursorWordEndRight");
+    assert_eq!(command(&editor, "ctrl+y"), "redo");
+    assert_eq!(command(&context(&[]), "ctrl+q"), "workbench.action.quit");
+    assert_ne!(command(&context(&[]), "shift+meta+p"), "workbench.action.showCommands");
+    assert_eq!(resolver.resolve(&context(&[]), &[], chord("ctrl+k")), Resolution::MoreChordsNeeded);
 }
 
 #[test]

@@ -7,7 +7,7 @@ use serde_json::Value;
 use super::super::Workbench;
 use super::CellRow;
 use crate::commands::Outcome;
-use super::super::editor_view::EDITOR_FONT;
+use super::super::editor_view::monospace_font;
 use crate::notebook::{CODE, NotebookModel, layout, outline};
 use crate::workbench::editor_options::FONT_SIZE;
 
@@ -79,7 +79,7 @@ impl Workbench {
                 .flex()
                 .items_center()
                 .children(run)
-                .child(div().font_family(EDITOR_FONT).text_size(px(font_size as f32)).italic().opacity(0.7).text_color(self.color("foreground")).child(label))
+                .child(div().font_family(monospace_font()).text_size(px(font_size as f32)).italic().opacity(0.7).text_color(self.color("foreground")).child(label))
                 .child(expand),
         )
     }

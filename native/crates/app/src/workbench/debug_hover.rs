@@ -35,8 +35,12 @@ use crate::menus::MenuId;
 mod tests;
 
 const REGISTER: &str = "$registerEvaluatableExpressionProvider";
+<<<<<<< Updated upstream
 /// --monaco-monospace-font, the font of a value without children.
 const MONOSPACE_FONT: &str = "Menlo";
+=======
+const EDITOR_FONT_SIZE: f32 = 12.;
+>>>>>>> Stashed changes
 /// debugHover.ts `DebugHoverDelegate.getHeight`.
 const ROW_HEIGHT: f32 = 18.;
 const INDENT: f32 = 8.;
@@ -475,9 +479,14 @@ impl Workbench {
             .rounded(px(radius))
             .bg(self.color("editorHoverWidget.background"))
             .text_color(self.foreground_or("editorHoverWidget.foreground"))
+<<<<<<< Updated upstream
             .font_family(font.family)
             .text_size(px(font.size))
             .line_height(px(font.line_height))
+=======
+            .font_family(super::editor_view::monospace_font())
+            .text_size(px(EDITOR_FONT_SIZE))
+>>>>>>> Stashed changes
             .cursor_default()
             .occlude()
             .when(measured.is_none(), |widget| widget.invisible())
@@ -778,7 +787,7 @@ impl Workbench {
             (RowSource::Visualized { original: Some(original) }, _) => Some(self.remove_visualizer_action(&row.key, original.clone(), shows_actions, cx)),
             _ => None,
         };
-        let label = self.expression_label(&row.variable, &row.highlights, lazy_button).font_family(super::debug_view::EXPRESSION_FONT).text_size(px(super::debug_view::EXPRESSION_FONT_SIZE));
+        let label = self.expression_label(&row.variable, &row.highlights, lazy_button).font_family(super::editor_view::monospace_font()).text_size(px(super::debug_view::EXPRESSION_FONT_SIZE));
         let hovered = row.key.clone();
         let mut element = div().id(gpui::SharedString::from(row.key.clone())).h(px(ROW_HEIGHT)).flex().items_center().pl(px(indent)).child(twistie).child(label).children(actions);
         element = element.on_hover(cx.listener(move |workbench, entered: &bool, _, cx| {

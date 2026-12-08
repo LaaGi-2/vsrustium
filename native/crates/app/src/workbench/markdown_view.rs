@@ -10,7 +10,6 @@ use super::text_selection::{TextSurface, text_rows};
 use crate::markdown::{Block, Inline};
 
 const UI_FONT: &str = ".SystemUIFont";
-const EDITOR_FONT: &str = "Menlo";
 const EDITOR_FONT_SIZE: f32 = 12.;
 
 /// The fonts and colors one rendering of markdown uses: the hover's contents, or another widget's.
@@ -88,9 +87,14 @@ impl Workbench {
         };
         let tokens = crate::syntax::Tokenization::new(self.languages.grammars.grammar(&language));
         let lines: Vec<String> = text.split('\n').map(str::to_owned).collect();
+<<<<<<< Updated upstream
         let font = style.code_font.unwrap_or(EditorFont { family: EDITOR_FONT, size: EDITOR_FONT_SIZE, line_height: crate::editor::LINE_HEIGHT });
         let line_height = font.line_height;
         let mut code = div().flex().flex_col().font_family(font.family).text_size(px(font.size)).line_height(px(line_height));
+=======
+        let line_height = crate::editor::LINE_HEIGHT;
+        let mut code = div().flex().flex_col().font_family(super::editor_view::monospace_font()).text_size(px(EDITOR_FONT_SIZE)).line_height(px(line_height));
+>>>>>>> Stashed changes
         for index in 0..lines.len() {
             let separator = if index == 0 { "\n\n" } else { "\n" };
             let runs = tokens.token_styles(&self.theme, &lines, index, 4);
@@ -156,7 +160,7 @@ impl Workbench {
             let mut run = TextRun { len, font: font.clone(), color: style.foreground.into(), background_color: None, underline: None, strikethrough: None };
             let Some(span) = span else { return run };
             if span.code {
-                font = gpui::font(EDITOR_FONT);
+                font = gpui::font(super::editor_view::monospace_font());
                 if let Some(color) = style.code_foreground {
                     run.color = color.into();
                 }

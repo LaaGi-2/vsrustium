@@ -473,6 +473,7 @@ impl Workbench {
         let drop_feedback = active.is_none() && self.panel.drop_target == Some(part);
         let (content, view_actions) = match active {
             Some(container) => self.panel_container_content(container, window, cx),
+            None if part == Part::AuxiliaryBar => (self.copilot_chat_panel(window, cx), None),
             None => (self.empty_pane_message(drop_feedback).into_any_element(), None),
         };
         let content_bounds = self.composite_bar(part).content_bounds.clone();

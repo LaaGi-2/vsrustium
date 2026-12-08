@@ -22,6 +22,10 @@ use crate::markdown::{MarkdownString, parse, plain_text};
 use crate::markers::{ERROR, HINT, INFO, Marker, WARNING};
 
 const UI_FONT: &str = ".SystemUIFont";
+<<<<<<< Updated upstream
+=======
+const EDITOR_FONT_SIZE: f32 = 12.;
+>>>>>>> Stashed changes
 /// cornerRadius-large.
 pub(super) const RADIUS: f32 = 8.;
 /// sash.ts `size`, centered on the widget's edges.
@@ -429,8 +433,13 @@ impl Workbench {
             .gap(px(8.))
             .px(px(8.))
             .py(px(4.))
+<<<<<<< Updated upstream
             .font_family(font.family)
             .child(div().flex_none().h(px(font.line_height)).flex().items_center().child(self.icon(icon, 16., 16., color)))
+=======
+            .font_family(super::editor_view::monospace_font())
+            .child(div().flex_none().h(px(LINE_HEIGHT)).flex().items_center().child(self.icon(icon, 16., 16., color)))
+>>>>>>> Stashed changes
             .child(message)
     }
 

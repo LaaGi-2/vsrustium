@@ -23,8 +23,12 @@ fn rejection(command: &str, label: &str) -> Rejection {
     Rejection { command: command.into(), user_settings_label: meta(label) }
 }
 
+<<<<<<< Updated upstream
 /// The Meta key as this OS names it: Electron's `Cmd` and the label's `cmd` on macOS, `Super` and `win` on Windows,
 /// `Super` and `meta` on Linux.
+=======
+/// The Meta key as this OS names it: Electron's `Cmd` and the label's `cmd` on macOS, `Super` and `win` on Windows, `Super` and `meta` on Linux.
+>>>>>>> Stashed changes
 fn meta(text: &str) -> String {
     match crate::keybindings::OS {
         crate::keybindings::Os::Macintosh => text.to_owned(),
@@ -56,7 +60,7 @@ fn reports_chords_and_single_modifier_bindings_as_unsupported() {
         { "key": "cmd+numpad0", "command": "noop.numpad", "systemWide": true },
     ]));
 
-    let unsupported = vec![rejection("noop.chord", "cmd+k cmd+c"), rejection("noop.modifier", "shift"), rejection("noop.numpad", "cmd+numpad0")];
+    let unsupported = vec![rejection("noop.chord", &meta("cmd+k cmd+c")), rejection("noop.modifier", "shift"), rejection("noop.numpad", &meta("cmd+numpad0"))];
     assert_eq!(select(&items), Selection { unsupported, ..Selection::default() });
 }
 
@@ -67,7 +71,7 @@ fn keeps_the_first_binding_on_accelerator_conflicts() {
         { "key": "cmd+a", "command": "second.loses", "systemWide": true },
     ]));
 
-    let expected = Selection { candidates: vec![candidate(&meta("Cmd+A"), &meta("cmd+a"), "first.wins", None, false)], duplicates: vec![rejection("second.loses", "cmd+a")], ..Selection::default() };
+    let expected = Selection { candidates: vec![candidate(&meta("Cmd+A"), &meta("cmd+a"), "first.wins", None, false)], duplicates: vec![rejection("second.loses", &meta("cmd+a"))], ..Selection::default() };
     assert_eq!(select(&items), expected);
 }
 

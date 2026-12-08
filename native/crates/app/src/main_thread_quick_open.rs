@@ -88,6 +88,8 @@ pub enum Owner {
     TaskTemplates(std::path::PathBuf),
     /// `workbench.action.customizeLayout`.
     CustomizeLayout(crate::workbench::customize_layout::CustomizeLayoutPicker),
+    /// `workbench.action.manageAccounts`.
+    Accounts(Vec<crate::main_thread_authentication::AccountPickerChoice>),
 }
 
 impl Workbench {
@@ -255,6 +257,7 @@ impl Workbench {
             Owner::AccessibleViewKeybindings(_) => self.accessible_view_keybindings_event(id, event, window, cx),
             Owner::NewFile(_) => self.new_file_picker_event(id, event, window, cx),
             Owner::MeteredConnection => self.metered_connection_picker_event(id, event, window, cx),
+            Owner::Accounts(choices) => self.accounts_picker_event(id, event, choices.to_vec(), window, cx),
             Owner::GoToMatch => self.go_to_match_event(id, event, window, cx),
             Owner::EditorStatus(_) => self.editor_status_event(id, event, window, cx),
             Owner::ResizeColumn(_) => self.resize_column_event(id, event, window, cx),

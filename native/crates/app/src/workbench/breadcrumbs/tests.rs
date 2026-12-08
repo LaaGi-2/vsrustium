@@ -92,11 +92,19 @@ fn focus_and_select_shows_the_outline_picker(cx: &mut TestAppContext) {
     let colors: Vec<gpui::Hsla> = cx.read_rendered_frame(|scene, _| scene.monochrome_sprites.iter().filter(|sprite| tree.contains(&sprite.bounds.center().map(|v| gpui::px(v.0 / scale)))).map(|sprite| sprite.color).collect());
     assert!(!colors.is_empty() && !colors.contains(&class.into()), "the picker's symbol icons are uncolored: {colors:?}");
 
+<<<<<<< Updated upstream
     // breadcrumbsControl.ts `breadcrumbs.focusPreviousWithPicker`: Alt+Left on macOS, Ctrl+Left elsewhere.
     let word = if crate::keybindings::OS == crate::keybindings::Os::Macintosh { "alt" } else { "ctrl" };
     cx.simulate_keystrokes(&format!("{word}-left"));
     assert_eq!(state(cx).0.map(|(item, _, focused, _)| (item, focused)), Some((1, Some(ids(&["A"])[0].clone()))), "focusPreviousWithPicker shows A's picker");
     cx.simulate_keystrokes(&format!("{word}-right"));
+=======
+    // breadcrumbsActive: Alt+Arrow on macOS, Ctrl+Arrow elsewhere.
+    let mac = matches!(crate::keybindings::OS, crate::keybindings::Os::Macintosh);
+    cx.simulate_keystrokes(if mac { "alt-left" } else { "ctrl-left" });
+    assert_eq!(state(cx).0.map(|(item, _, focused, _)| (item, focused)), Some((1, Some(ids(&["A"])[0].clone()))), "focusPreviousWithPicker shows A's picker");
+    cx.simulate_keystrokes(if mac { "alt-right" } else { "ctrl-right" });
+>>>>>>> Stashed changes
     assert_eq!(state(cx).0.map(|(item, _, focused, _)| (item, focused)), Some((2, Some(ids(&["A/run"])[0].clone()))), "and focusNextWithPicker run's again");
 
     cx.simulate_keystrokes("down");

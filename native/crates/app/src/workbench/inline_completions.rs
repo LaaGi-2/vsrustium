@@ -21,7 +21,7 @@ use super::hover::{HoverContent, HoverOptions};
 use super::model_events::Cursor;
 use crate::editor::Reveal;
 use crate::menus::{ALWAYS_SHOW_INLINE_TOOLBAR, MenuAction, MenuId, menu_actions, menu_group_actions};
-use super::editor_view::EDITOR_FONT;
+use super::editor_view::monospace_font;
 use crate::commands::Outcome;
 use crate::editor::injected_text::{InjectedText, InjectionOwner, WrapWidth};
 use crate::editor::{ContentChanged, EditReason, OpenEditor, Position, char_column, utf16_column};
@@ -146,6 +146,17 @@ impl Workbench {
             }
         }
         self.settings.lock().unwrap().registry.inline_completion_providers = matchers;
+    }
+
+    /// inlineCompletionsUnification.ts `_update` for the host's `languages.inlineCompletionsUnificationState`, without the
+    /// experiment service: the unified GitHub Copilot Chat extension registers its inline completion provider only
+    /// when `extensionUnification` is set, which `chat.extensionUnification.enabled` (default on) and the absence of the
+    /// separate GitHub Copilot extension decide. Sent when the host's extensions are set or change.
+    pub(crate) fn send_inline_completions_unification(&mut self) {
+        let has = |id: &str| self.extensions.iter().any(|extension| extension.id.eq_ignore_ascii_case(id));
+        let unified = self.setting("chat.extensionUnification.enabled") != json!(false) && has("github.copilot-chat") && !has("github.copilot");
+        let state = json!({ "codeUnification": false, "modelUnification": false, "extensionUnification": unified, "expAssignments": [] });
+        self.host.send("ExtHostLanguageFeatures", "$acceptInlineCompletionsUnificationState", vec![state]);
     }
 
     pub(super) fn register_inline_completions(&mut self) {
@@ -837,7 +848,11 @@ impl Workbench {
     }
 
     fn ghost_text_row(&self, text: String, italic: bool) -> gpui::Div {
+<<<<<<< Updated upstream
         let mut row = div().flex().items_center().whitespace_nowrap().when(italic, |row| row.italic()).font_family(self.editors.active().map_or(EDITOR_FONT, |editor| self.editor_font_family(editor))).text_color(self.foreground_or("editorGhostText.foreground"));
+=======
+        let mut row = div().flex().items_center().whitespace_nowrap().when(italic, |row| row.italic()).font_family(monospace_font()).text_color(self.foreground_or("editorGhostText.foreground"));
+>>>>>>> Stashed changes
         if let Some(background) = self.theme.color("editorGhostText.background") {
             row = row.bg(background);
         }

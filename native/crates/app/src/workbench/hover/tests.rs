@@ -600,7 +600,9 @@ fn the_activity_bar_items_take_the_keyboard_focus_with_their_hover(cx: &mut Test
     cx.simulate_keystrokes("end home");
     assert_eq!(focused(cx).as_deref(), Some("activity:workbench.view.explorer"));
     cx.simulate_keystrokes("down tab");
-    assert_eq!(focused(cx).as_deref(), Some("global-activity:manage"), "Tab reaches the global bar");
+    assert_eq!(focused(cx).as_deref(), Some("global-activity:accounts"), "Tab reaches the global bar");
+    cx.simulate_keystrokes("down");
+    assert_eq!(focused(cx).as_deref(), Some("global-activity:manage"), "Down moves from Accounts to Manage");
     cx.simulate_keystrokes("shift-tab");
     assert_eq!(focused(cx).as_deref(), Some("activity:workbench.view.search"), "Shift+Tab gives the bar its last item back");
     cx.simulate_keystrokes("home");

@@ -67,6 +67,7 @@ mod list_tree;
 mod link_computer;
 mod local_history;
 mod main_thread;
+mod main_thread_authentication;
 mod main_thread_commands;
 mod main_thread_github;
 mod main_thread_errors;
@@ -583,6 +584,9 @@ pub(crate) fn open_window(request: WindowRequest, cx: &mut App) -> anyhow::Resul
                 extension_point_messages::report(&extensions);
                 workbench.host.set_running_extensions(&extensions);
                 workbench.extensions = extensions.clone();
+                workbench.send_inline_completions_unification();
+                workbench.ensure_github_provider_activated(cx);
+                workbench.ensure_copilot_status_entry(cx);
                 workbench.start_tasks();
                 if let Some(folder) = &export_default_keybindings {
                     match workbench.export_default_keybindings(folder) {
@@ -690,6 +694,118 @@ pub(crate) fn open_window(request: WindowRequest, cx: &mut App) -> anyhow::Resul
     Ok(window)
 }
 
+<<<<<<< Updated upstream
+=======
+/// The extension host bundle: in the app files of VSRustium.app, else port/tools/build-exthost's output in the checkout.
+fn exthost_entry(app_root: &Path) -> PathBuf {
+    let bundled = app_root.join("out-exthost/bootstrap-exthost.js");
+    if bundled.is_file() {
+        return bundled;
+    }
+    Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../out-exthost/bootstrap-exthost.js")).to_path_buf()
+}
+
+/// Owns the session for the life of the app: handshake, one call each way, then serves host requests and
+/// forwards what the workbench tells the host.
+// It takes what main parsed for the session thread; a struct for one call site would only rename the list.
+#[allow(clippy::too_many_arguments)]
+fn run_extension_host(
+    runtime: Runtime,
+    app_root: PathBuf,
+    extensions: Vec<ScannedExtension>,
+    settings: Arc<Mutex<Settings>>,
+    mut storage: MainThreadStorage,
+    workspace_trusted: bool,
+    user_data: PathBuf,
+    workspace: Option<Workspace>,
+    development: Option<ExtensionDevelopment>,
+    host_debug: ExtensionHostDebug,
+    main_thread: WorkbenchMainThread,
+    workbench_requests: UnboundedSender<ForwardedRequest>,
+    workbench_replies: Receiver<(u32, Result<serde_json::Value, serde_json::Value>)>,
+    inbox: Inbox,
+    status: &UnboundedSender<String>,
+    window_closed: &std::sync::atomic::AtomicBool,
+) -> anyhow::Result<()> {
+    let paths = SessionPaths { app_root: &app_root, user_data: &user_data, workspace: workspace.as_ref() };
+    let extension_tests = development.as_ref().is_some_and(|development| development.tests_path.is_some());
+    let mut init = init_data(&paths, &extensions, &VERSION);
+    init["quality"] = json!(product::quality());
+    // localProcessExtensionHost.ts: console stacks are forwarded unless a packaged (built) stable build runs.
+    init["consoleForward"]["includeStack"] = json!(!(product::is_bundled(&app_root) && product::is_stable()));
+    // StateService of main.ts: `storage.json` in the global storage folder.
+    let global_storage = user_data.join("User/globalStorage");
+    std::fs::create_dir_all(&global_storage)?;
+    init["telemetryInfo"] = storage.telemetry_info(&mut FileStorage::open(&global_storage.join("storage.json")));
+    if let Some(development) = &development {
+        development.add_to_init_data(&mut init);
+    }
+    init["environment"]["isExtensionDevelopmentDebug"] = json!(host_debug.port.is_some());
+    let entry = exthost_entry(&app_root);
+    let (runtime, extra_args) = match host_debug.port {
+        Some(port) => (Runtime::Node, host_debug.node_args(port)),
+        None => (runtime, Vec::new()),
+    };
+    let waker = inbox.waker();
+    let host = ExtensionHost::start(HostOptions { runtime, entry: &entry, extra_env: host_debug.env.into_iter().chain(files::unc::utility_process_env()).collect(), extra_args, inbox }, &init)?;
+    let _ = status.unbounded_send(format!("{HANDSHAKE_PREFIX}{}", host.child.id()));
+    let mut session = Session::new(host);
+    let folders: Vec<PathBuf> = workspace.iter().flat_map(|workspace| workspace.folders.iter().map(|folder| folder.path.clone())).collect();
+    let mut watched = Vec::new();
+    for folder in &folders {
+        let excludes = settings.lock().unwrap().get_value(Some("files.watcherExclude"), &Overrides { resource: Some(folder), ..Overrides::default() });
+        let excludes: Vec<String> = excludes.as_ref().and_then(|excludes| excludes.as_object()).into_iter().flatten().filter(|(_, on)| **on == true).map(|(pattern, _)| pattern.clone()).collect();
+        watched.push((folder.clone(), excludes));
+    }
+    session.files = Some(MainThreadFiles::new(&watched, &extensions, settings.clone(), waker.clone())?);
+    session.workspace = Some(MainThreadWorkspace::new(folders, settings.clone(), &app_root, waker));
+    session.configuration = Some(MainThreadConfiguration::new(settings, development.is_some()));
+    session.storage = Some(storage);
+    session.workspace_trusted = workspace_trusted;
+    // secrets.ts: without encryption the secret storage falls back to memory.
+    session.secrets = Some(match extension_tests {
+        true => MainThreadSecretState::in_memory(),
+        false => MainThreadSecretState::keychain().unwrap_or_else(|error| {
+            eprintln!("[secrets] the Keychain is unavailable, secrets stay in memory: {error}");
+            MainThreadSecretState::in_memory()
+        }),
+    });
+    session.forward(&["MainThreadAuthentication", "MainThreadCommands", "MainThreadComments", "MainThreadCustomEditors", "MainThreadDebugService", "MainThreadDecorations", "MainThreadDiagnostics", "MainThreadDialogs", "MainThreadDownloadService", "MainThreadEditorInsets", "MainThreadEditorTabs", "MainThreadGitHub", "MainThreadLanguageFeatures", "MainThreadLanguages.$removeLanguageStatus", "MainThreadLanguages.$setLanguageStatus", "MainThreadLogger", "MainThreadMessageService", "MainThreadNotebook", "MainThreadNotebookDocuments", "MainThreadNotebookEditors", "MainThreadNotebookKernels", "MainThreadNotebookRenderers", "MainThreadOutputService", "MainThreadProgress", "MainThreadQuickDiff", "MainThreadQuickOpen", "MainThreadSCM", "MainThreadStatusBar", "MainThreadTask", "MainThreadTerminalService", "MainThreadTerminalShellIntegration", "MainThreadTesting", "MainThreadTimeline", "MainThreadTreeViews", "MainThreadUriOpeners", "MainThreadUrls", "MainThreadUrls.$registerUriHandler", "MainThreadUrls.$unregisterUriHandler", "MainThreadWebviewPanels", "MainThreadWebviewViews", "MainThreadWebviews", "MainThreadWindow.$openUri", "MainThreadWorkspace"], move |request| {
+        let _ = workbench_requests.unbounded_send(request);
+    }, workbench_replies);
+    session.main_thread = Some(Box::new(main_thread));
+    session.notify("ExtHostStatusBar", "$acceptStaticEntries", vec![json!(main_thread_status_bar::static_entry_dtos(&extensions))]);
+    perf::mark("code/willStartExtensionHost");
+    session.start(&extensions, workspace.as_ref().map(|workspace| workspace_data(&init, workspace)))?;
+    perf::mark("code/didStartExtensionHost");
+    // No timeout: a host paused in a debugger answers once it runs on.
+    let reply = session.request("ExtHostExtensionService", "$test_latency", vec![Arg::Json(json!(7))], None)?;
+    let _ = status.unbounded_send(format!("main -> host: $test_latency(7) = {reply:?}"));
+    let _ = status.unbounded_send(format!("host -> main: {} requests so far", session.log.host_calls.values().sum::<u32>()));
+    let _ = status.unbounded_send(format!("{ACTIVATED_PREFIX}{}", session.log.activated.join(", ")));
+    if development.is_some_and(|development| development.tests_path.is_some()) {
+        session.execute_extension_tests();
+    }
+    // Workbench changes, answers, file events and the window's close wake the wait (`exthost::Waker`).
+    loop {
+        // A closed window's host goes with its session (ExtensionHost's drop terminates it).
+        if window_closed.load(std::sync::atomic::Ordering::Relaxed) {
+            return Ok(());
+        }
+        session.flush_main_thread();
+        if !session.pump(session.idle_timeout())? {
+            break;
+        }
+    }
+    if let Some(code) = session.extension_tests_exit_code() {
+        drop(session);
+        std::process::exit(code);
+    }
+    let _ = status.unbounded_send(EXITED_LINE.into());
+    Ok(())
+}
+
+>>>>>>> Stashed changes
 /// package.json `version`, with `-<quality>` on a build that is not stable (`insider`), as gulpfile.vscode.ts writes it.
 static VERSION: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| version_for_quality(product::quality()));
 

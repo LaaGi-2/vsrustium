@@ -59,11 +59,9 @@ pub struct Import {
 }
 
 /// Setting prefixes of removed features.
-const REMOVED_SETTINGS: [&str; 16] = [
+const REMOVED_SETTINGS: [&str; 14] = [
     "chat.",
     "inlineChat.",
-    "github.copilot",
-    "copilot.",
     "mcp",
     "telemetry.",
     "remote.",
@@ -79,8 +77,7 @@ const REMOVED_SETTINGS: [&str; 16] = [
 ];
 
 /// Extension id prefixes of removed features: AI, remote, Live Share and the editors' own extensions.
-const REMOVED_EXTENSIONS: [&str; 10] = [
-    "github.copilot",
+const REMOVED_EXTENSIONS: [&str; 9] = [
     "ms-vscode-remote.",
     "ms-vscode.remote-",
     "ms-vsliveshare.",
@@ -118,7 +115,7 @@ pub fn read(source: &Source) -> Import {
     let keybindings_text = std::fs::read_to_string(source.user_dir.join("keybindings.json")).unwrap_or_default();
     if let Some(Value::Array(keybindings)) = json::parse(&keybindings_text, &mut Vec::new(), parse_options()) {
         import.keybindings_text = keybindings_text;
-        let removed = |entry: &Value| entry["command"].as_str().is_some_and(|command| command.trim_start_matches('-').starts_with("github.copilot") || command.contains(".chat.") || command.starts_with("inlineChat."));
+        let removed = |entry: &Value| entry["command"].as_str().is_some_and(|command| command.contains(".chat.") || command.starts_with("inlineChat."));
         import.keybindings = keybindings.into_iter().filter(|entry| !removed(entry)).collect();
     }
     for entry in std::fs::read_dir(source.user_dir.join("snippets")).into_iter().flatten().flatten() {

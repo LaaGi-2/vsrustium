@@ -261,3 +261,39 @@ fn dragging_the_toc_sash_resizes_the_toc_and_stores_its_width(cx: &mut TestAppCo
     cx.run_until_parked();
     assert_eq!(toc_width(&workbench, cx), 150., "reopening starts at the stored width");
 }
+
+#[gpui::test]
+fn clicking_a_setting_text_field_focuses_it_for_typing(cx: &mut TestAppContext) {
+    use gpui::{Modifiers, MouseButton};
+    let (workbench, cx) = settings_editor_window(cx);
+    let input = cx.debug_bounds("setting-text-editor.fontSize").unwrap().center();
+    cx.simulate_mouse_down(input, MouseButton::Left, Modifiers::none());
+    cx.simulate_mouse_up(input, MouseButton::Left, Modifiers::none());
+    cx.run_until_parked();
+    assert!(workbench.read_with(cx, |workbench, _| workbench.settings_editor.value.is_some()));
+    cx.simulate_input("16");
+    cx.run_until_parked();
+    let typed = workbench.read_with(cx, |workbench, _| workbench.settings_editor.value.as_ref().map(|(_, input)| input.value.clone()));
+    assert_eq!(typed.as_deref(), Some("16"));
+}
+
+#[gpui::test]
+fn clicking_a_setting_enum_dropdown_selects_an_option(cx: &mut TestAppContext) {
+    let (workbench, cx) = settings_editor_window(cx);
+    cx.simulate_input("files.autoSave");
+    cx.executor().advance_clock(SEARCH_DELAY);
+    cx.run_until_parked();
+    let select = cx.debug_bounds("setting-enum-files.autoSave").unwrap().center();
+    cx.simulate_click(select, gpui::Modifiers::none());
+    cx.run_until_parked();
+    assert!(workbench.read_with(cx, |workbench, _| workbench.settings_editor.dropdown.is_some()), "clicking enum select opens its dropdown");
+    let option = cx.debug_bounds("setting-enum-option-1").unwrap().center();
+    cx.simulate_click(option, gpui::Modifiers::none());
+    cx.run_until_parked();
+    let (dropdown, value) = workbench.read_with(cx, |workbench, _| {
+        let index = workbench.settings_editor.model.settings.iter().position(|setting| setting.key == "files.autoSave").expect("files.autoSave");
+        (workbench.settings_editor.dropdown, workbench.settings_editor.inspections[index].value.clone())
+    });
+    assert_eq!(dropdown, None, "selecting an enum option closes the dropdown");
+    assert_eq!(value, json!("afterDelay"));
+}

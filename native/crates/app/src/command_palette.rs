@@ -260,6 +260,15 @@ pub fn menu(extensions: &[ScannedExtension]) -> Vec<MenuItem> {
         let category = Some(crate::product::name_short().to_owned());
         items.push(MenuItem { id: "update.showCurrentReleaseNotes".into(), title: "Show Release Notes".into(), category, description: None, when: None, precondition: None, source: None });
     }
+    items.push(MenuItem { id: "workbench.action.signInWithGitHub".into(), title: "Sign in with GitHub".into(), category: Some("Accounts".into()), description: None, when: None, precondition: None, source: None });
+    items.push(MenuItem { id: "workbench.action.signOutOfGitHub".into(), title: "Sign Out of GitHub".into(), category: Some("Accounts".into()), description: None, when: None, precondition: None, source: None });
+    items.push(MenuItem { id: "workbench.action.showCopilotUsage".into(), title: "Monitor AI Usage".into(), category: Some("Copilot".into()), description: None, when: None, precondition: None, source: None });
+    items.push(MenuItem { id: "workbench.action.chat.open".into(), title: "Open Chat".into(), category: Some("Chat".into()), description: None, when: None, precondition: None, source: None });
+    items.push(MenuItem { id: "workbench.panel.chat".into(), title: "Toggle AI Chat".into(), category: Some("View".into()), description: None, when: None, precondition: None, source: None });
+    items.push(MenuItem { id: "workbench.action.chat.clear".into(), title: "New Chat".into(), category: Some("Chat".into()), description: None, when: None, precondition: None, source: None });
+    items.push(MenuItem { id: "workbench.action.chat.open".into(), title: "Open Chat".into(), category: Some("Chat".into()), description: None, when: None, precondition: None, source: None });
+    items.push(MenuItem { id: "workbench.panel.chat".into(), title: "Toggle AI Chat".into(), category: Some("View".into()), description: None, when: None, precondition: None, source: None });
+    items.push(MenuItem { id: "workbench.action.chat.clear".into(), title: "New Chat".into(), category: Some("Chat".into()), description: None, when: None, precondition: None, source: None });
     let mut commands: Vec<MenuItem> = Vec::new();
     for extension in extensions {
         for command in contributed_commands(extension) {

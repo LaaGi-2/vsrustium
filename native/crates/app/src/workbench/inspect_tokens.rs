@@ -21,7 +21,7 @@ use crate::semantic_tokens::{RuleScope, SemanticTheme, SemanticTokensLegend, Tok
 use crate::theme::{Theme, contrast_ratio, parse_hex};
 
 const UI_FONT: &str = ".SystemUIFont";
-const MONOSPACE_FONT: &str = "Menlo";
+// monospace font via super::editor_view::monospace_font()
 /// style.css `.monaco-workbench`: 13px text with a 1.4em line height, which the widget inherits.
 const FONT_SIZE: f32 = 13.;
 const LINE_HEIGHT: f32 = 18.2;
@@ -245,7 +245,7 @@ impl Workbench {
             .items_start()
             .gap(px(4.))
             .my(px(TOKEN_MARGIN))
-            .font_family(MONOSPACE_FONT)
+            .font_family(super::editor_view::monospace_font())
             .text_size(px(TOKEN_FONT_SIZE))
             .font_weight(FontWeight::BOLD)
             .child(div().min_w_0().child(inspection.text))
@@ -297,7 +297,7 @@ fn metadata_table(rows: Vec<(String, Div)>, window: &Window) -> Div {
             .flex()
             .gap(px(2.))
             .child(div().flex_none().w(px(key_width)).pl(px(1.)).pr(px(10.)).py(px(1.)).whitespace_nowrap().child(key))
-            .child(value.flex_1().min_w_0().p(px(1.)).font_family(MONOSPACE_FONT))
+            .child(value.flex_1().min_w_0().p(px(1.)).font_family(super::editor_view::monospace_font()))
     }))
 }
 

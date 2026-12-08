@@ -130,7 +130,11 @@ impl Workbench {
             workbench.lifecycle.window_closed = true;
             workbench.delete_wait_markers();
             workbench.remove_auxiliary_windows(cx);
+<<<<<<< Updated upstream
             cx.default_global::<RelaunchesInFlight>().0 += 1;
+=======
+            // Keep GPUI's event loop alive on Linux/Windows while the old window drops before opening the new one.
+>>>>>>> Stashed changes
             cx.set_quit_mode(gpui::QuitMode::Explicit);
             window.remove_window();
             cx.spawn(async move |_, cx| {
@@ -138,6 +142,7 @@ impl Workbench {
                     let _ = ended.await;
                 }
                 let _ = cx.update(|cx| {
+<<<<<<< Updated upstream
                     #[cfg(not(test))]
                     open_window_or_log(request, cx);
                     #[cfg(test)]
@@ -150,6 +155,12 @@ impl Workbench {
                         if cfg!(not(target_os = "macos")) && cx.windows().is_empty() {
                             cx.quit();
                         }
+=======
+                    open_window_or_log(request, cx);
+                    cx.set_quit_mode(gpui::QuitMode::Default);
+                    if cfg!(not(target_os = "macos")) && cx.windows().is_empty() {
+                        cx.quit();
+>>>>>>> Stashed changes
                     }
                 });
             })

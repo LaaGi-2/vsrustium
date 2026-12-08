@@ -1343,7 +1343,7 @@ impl Workbench {
         contents = if is_bool {
             contents.child(self.bool_control(index, inspection.value == json!(true), description, cx))
         } else {
-            let control = self.setting_control(index, kind, window, cx);
+            let control = self.setting_control(row, index, kind, window, cx);
             contents.child(div().mt(px(-1.)).child(description)).child(div().mt(px(9.)).flex().when(is_list, |control_box| control_box.w_full()).child(control))
         };
         contents = contents.when_some(deprecation, |contents, message| {
@@ -1439,7 +1439,7 @@ impl Workbench {
                     let size = window.text_style().font_size.to_pixels(window.rem_size()) * scale;
                     div().text_size(size).child(self.setting_markdown_text(&id, inline, true, window, cx)).into_any_element()
                 }
-                Block::Code { text, .. } => div().font_family("Menlo").child(text.clone()).into_any_element(),
+                Block::Code { text, .. } => div().font_family(super::editor_view::monospace_font()).child(text.clone()).into_any_element(),
                 Block::List { start, items } => {
                     let mut list = div().flex().flex_col().gap(px(8.)).pl(px(40.));
                     for (number, item) in items.iter().enumerate() {
@@ -1472,7 +1472,7 @@ impl Workbench {
             let mut run = TextRun { len, color: foreground.into(), ..base.clone() };
             let Some(span) = span else { return run };
             if span.code {
-                run.font = font("Menlo");
+                run.font = font(super::editor_view::monospace_font());
                 run.color = code_color.into();
                 run.background_color = Some(code_background.into());
             }
@@ -1552,10 +1552,10 @@ impl Workbench {
     }
 
     /// The control of a non-boolean setting: a select, a text input, a list of values, or Edit in settings.json.
-    fn setting_control(&mut self, index: usize, kind: ValueType, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
+    fn setting_control(&mut self, row: usize, index: usize, kind: ValueType, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         match kind {
-            ValueType::Enum => self.enum_control(index, cx),
-            kind if is_text_control(kind) => self.text_control(index, kind, window, cx),
+            ValueType::Enum => self.enum_control(row, index, cx),
+            kind if is_text_control(kind) => self.text_control(row, index, kind, window, cx),
             kind if is_list_control(kind) => self.list_widget(index, kind, window, cx),
             _ => self.edit_in_settings_json(index, cx),
         }
@@ -1588,7 +1588,7 @@ impl Workbench {
     }
 
     /// `SettingEnumRenderer`: a 320px select box; its dropdown lists the options with the highlighted one's description.
-    fn enum_control(&self, index: usize, cx: &mut Context<Self>) -> AnyElement {
+    fn enum_control(&self, row: usize, index: usize, cx: &mut Context<Self>) -> AnyElement {
         let setting = &self.settings_editor.model.settings[index];
         let value = &self.settings_editor.inspections[index].value;
         let options = setting.enum_values.clone().unwrap_or_default();
@@ -1597,6 +1597,7 @@ impl Workbench {
         let disabled = self.settings_editor.inspections[index].has_policy_value;
         let select = div()
             .id(("setting-enum", index))
+            .debug_selector(|| format!("setting-enum-{}", setting.key))
             .w(px(320.))
             .h(px(26.))
             .px(px(6.))
@@ -1613,18 +1614,32 @@ impl Workbench {
             .child(self.icon("chevron-down", 16., 16., self.color("settings.dropdownForeground")))
             // Chromium's `select:disabled`.
             .when(disabled, |select| select.opacity(0.7))
-            .when(!disabled, |select| select.on_click(cx.listener(move |workbench, _, window, cx| {
-                let selected = workbench.selected_enum_option(index);
-                workbench.focus_setting_control(window, cx);
-                workbench.settings_editor.dropdown = Some(selected);
-                cx.notify();
-            })));
+            .when(!disabled, |select| {
+                select
+                    // Stop bubbling so `settings_tree_row`'s mouse-down handler does not reset focus and close the dropdown before click fires.
+                    .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                    .on_click(cx.listener(move |workbench, _, window, cx| {
+                        let open = workbench.settings_editor.dropdown.is_some()
+                            && workbench.settings_editor.focused_setting() == Some(index);
+                        if open {
+                            workbench.settings_editor.dropdown = None;
+                        } else {
+                            workbench.settings_write_now(cx);
+                            workbench.settings_editor.focused = Some(row);
+                            let selected = workbench.selected_enum_option(index);
+                            workbench.focus_setting_control(window, cx);
+                            workbench.settings_editor.dropdown = Some(selected);
+                        }
+                        cx.notify();
+                    }))
+            });
         let Some(highlighted) = dropdown else { return select.into_any_element() };
         let descriptions = setting.enum_descriptions.clone().unwrap_or_default();
         let items = options.iter().enumerate().map(|(option, value)| {
             let active = option == highlighted;
             div()
                 .id(("setting-enum-option", option))
+                .debug_selector(|| format!("setting-enum-option-{option}"))
                 .h(px(22.))
                 .pl(px(6.))
                 .flex()
@@ -1632,6 +1647,7 @@ impl Workbench {
                 .cursor_pointer()
                 .when(active, |item| item.bg(self.color("list.activeSelectionBackground")).text_color(self.foreground_or("list.activeSelectionForeground")))
                 .child(text_of(value))
+                .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
                 .on_click(cx.listener(move |workbench, _, window, cx| workbench.select_enum_option(index, option, window, cx)))
         });
         let description = descriptions.get(highlighted).and_then(Value::as_str).map(str::to_string);
@@ -1646,6 +1662,8 @@ impl Workbench {
             .bg(self.color("settings.dropdownBackground"))
             .text_color(self.color("settings.dropdownForeground"))
             .shadow_lg()
+            .occlude()
+            .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
             .children(items)
             .when_some(description, |menu, description| menu.child(div().px(px(6.)).py(px(5.)).border_t_1().border_color(self.color("settings.dropdownBorder")).text_size(px(12.)).child(description)));
         div()
@@ -1680,7 +1698,7 @@ impl Workbench {
     }
 
     /// `SettingTextRenderer` (420px) and `SettingNumberRenderer` (200px min), with the validation message.
-    fn text_control(&self, index: usize, kind: ValueType, window: &Window, cx: &mut Context<Self>) -> AnyElement {
+    fn text_control(&self, row: usize, index: usize, kind: ValueType, window: &Window, cx: &mut Context<Self>) -> AnyElement {
         let editor = &self.settings_editor;
         let number = !matches!(kind, ValueType::String | ValueType::MultilineString);
         let (background, foreground, border) = match number {
@@ -1721,9 +1739,13 @@ impl Workbench {
             .when(disabled, |input| input.cursor_default())
             .when(!disabled, |input| {
                 input.cursor_text().on_mouse_down(MouseButton::Left, cx.listener(move |workbench, _, window, cx| {
+                    // Stop bubbling so `settings_tree_row`'s mouse-down handler does not clear `editor.value` and pull focus back to `tree_focus`.
+                    cx.stop_propagation();
                     if workbench.settings_editor.value.as_ref().is_some_and(|(editing, _)| *editing == index) {
                         return;
                     }
+                    workbench.settings_write_now(cx);
+                    workbench.settings_editor.focused = Some(row);
                     workbench.focus_setting_control(window, cx);
                 }))
             })

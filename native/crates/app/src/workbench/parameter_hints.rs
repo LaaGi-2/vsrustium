@@ -25,8 +25,12 @@ const INVOKE: u64 = 1;
 const TRIGGER_CHARACTER: u64 = 2;
 const CONTENT_CHANGE: u64 = 3;
 const UI_FONT: &str = ".SystemUIFont";
+<<<<<<< Updated upstream
 /// `--monaco-monospace-font`, the font of the overload counter.
 const MONOSPACE_FONT: &str = "Menlo";
+=======
+const EDITOR_FONT_SIZE: f32 = 12.;
+>>>>>>> Stashed changes
 /// cornerRadius-large.
 const RADIUS: f32 = 8.;
 
@@ -364,7 +368,11 @@ impl Workbench {
         let signature_row = div()
             .px(px(5.))
             .py(px(4.))
+<<<<<<< Updated upstream
             .font_family(font.family)
+=======
+            .font_family(super::editor_view::monospace_font())
+>>>>>>> Stashed changes
             .child(code)
             .when(has_docs, |row| row.border_b_1().border_color(border.opacity(0.5)));
         let body = div()
@@ -405,7 +413,11 @@ impl Workbench {
                 window.focus(&workbench.editor_focus, cx);
                 workbench.cycle_parameter_hints(false, cx);
             })))
+<<<<<<< Updated upstream
             .child(div().h(px(12.)).line_height(px(12.)).font_family(MONOSPACE_FONT).child(overloads))
+=======
+            .child(div().h(px(12.)).line_height(px(12.)).font_family(super::editor_view::monospace_font()).child(overloads))
+>>>>>>> Stashed changes
             .child(self.icon("chevron-down", 16., 16., icon_color).id("parameter-hints-next").cursor_pointer().on_mouse_down(MouseButton::Left, cx.listener(|workbench, _, window, cx| {
                 cx.stop_propagation();
                 window.focus(&workbench.editor_focus, cx);

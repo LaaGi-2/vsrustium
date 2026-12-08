@@ -227,7 +227,7 @@ impl Workbench {
     }
 
     /// menubarControl.ts `CustomMenubarControl`, the menu bar titlebarPart.ts puts after the app icon on Windows:
-    /// a title per top-level menu, or one `menu` button under `compact`.
+    /// a title per top-level menu, or one `menu` button under `compact`. Linux shows it too, as VS Code does there.
     pub(super) fn custom_menubar(&self, foreground: Rgba, window: &Window, cx: &mut Context<Self>) -> Option<Div> {
         // shortcut: `toggle` stays hidden, the bar does not show on Alt; upgrade with the menu bar's keyboard focus.
         let setting = self.setting("window.menuBarVisibility");
@@ -245,7 +245,14 @@ impl Workbench {
                 .items_center()
                 .occlude()
                 .child(output_view::bounds_tracker(bounds.clone()))
-                .on_mouse_down(MouseButton::Left, cx.listener(move |workbench, _, window, cx| workbench.show_custom_menu(index, bounds.get(), window, cx)))
+                .on_mouse_down(
+                    MouseButton::Left,
+                    cx.listener(move |workbench, _, window, cx| {
+                        // The title bar drags the window on a press; a press on the menu bar must not.
+                        cx.stop_propagation();
+                        workbench.show_custom_menu(index, bounds.get(), window, cx)
+                    }),
+                )
         };
         let context = self.key_context(window);
         let menubar = div().h_full().flex().text_size(px(13.)).text_color(foreground);

@@ -575,7 +575,11 @@ impl Workbench {
             {
                 // diffEditorWidget.ts: inline, the original editor shows up to its decorations, its line numbers
                 // (no glyph margin: `_adjustOptionsForLeftHandSide`).
+<<<<<<< Updated upstream
                 let metrics = EditorMetrics::measure(window, self.editor_font(original, window), original.document().lines.len(), LineNumbers::On);
+=======
+                let metrics = self.measure_metrics(window, original.document().lines.len(), LineNumbers::On, super::LINE_NUMBERS_MIN_CHARS);
+>>>>>>> Stashed changes
                 let width = metrics.line_numbers_width.max(5.);
                 body = body.child(self.original_pane(input, original, modified, window, cx).w(px(width)).flex_none());
             }
@@ -626,7 +630,11 @@ impl Workbench {
     /// Inline, the original editor up to its decorations (diffEditorWidget.ts): its line numbers scrolled with the
     /// modified editor, beside the deleted lines that editor shows in its view zones.
     fn original_pane(&self, input: &DiffInput, original: &OpenEditor, modified: &OpenEditor, window: &mut Window, cx: &mut Context<Self>) -> Div {
+<<<<<<< Updated upstream
         let mut metrics = EditorMetrics::measure(window, self.editor_font(original, window), original.document().lines.len(), LineNumbers::On);
+=======
+        let mut metrics = self.measure_metrics(window, original.document().lines.len(), LineNumbers::On, super::LINE_NUMBERS_MIN_CHARS);
+>>>>>>> Stashed changes
         let line_height = metrics.line_height;
         metrics.decorations_width = diff_decorations_width(metrics.char_width);
         let content_left = metrics.line_numbers_width + metrics.decorations_width;
@@ -670,7 +678,11 @@ impl Workbench {
             .h_full()
             .relative()
             .overflow_hidden()
+<<<<<<< Updated upstream
             .font_family(metrics.font_family)
+=======
+            .font_family(self.editor_font_family(window))
+>>>>>>> Stashed changes
             .text_size(px(metrics.font_size))
             .line_height(px(line_height))
             .bg(self.color("editor.background"))

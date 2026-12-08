@@ -55,8 +55,109 @@ use crate::multi_diff_editor::MULTI_DIFF_EDITOR_SCHEME;
 use crate::theme::ThemeKind;
 use crate::workbench::editor_options::{COLUMN_SELECTION, CURSOR_STYLE, DOUBLE_CLICK_SELECTS_BLOCK, GUIDES_BRACKET_PAIRS, GUIDES_BRACKET_PAIRS_HORIZONTAL, GUIDES_HIGHLIGHT_ACTIVE_BRACKET_PAIR, GUIDES_HIGHLIGHT_ACTIVE_INDENTATION, GUIDES_INDENTATION, MOUSE_WHEEL_ZOOM, MULTI_CURSOR_MODIFIER, OVERTYPE_CURSOR_STYLE, RENDER_CONTROL_CHARACTERS, RENDER_WHITESPACE, ROUNDED_SELECTION};
 
+<<<<<<< Updated upstream
 /// The editor font when `editor.fontFamily` names no installed family, and of the widgets that do not read it yet.
 pub(super) const EDITOR_FONT: &str = "Menlo";
+=======
+#[cfg(target_os = "macos")]
+pub(crate) fn monospace_font() -> &'static str {
+    "Menlo"
+}
+
+#[cfg(target_os = "windows")]
+pub(crate) fn monospace_font() -> &'static str {
+    "Consolas"
+}
+
+#[cfg(target_os = "linux")]
+pub(crate) fn monospace_font() -> &'static str {
+    static FONT: std::sync::OnceLock<&'static str> = std::sync::OnceLock::new();
+    FONT.get_or_init(|| {
+        if let Some(name) = fc_match_monospace() {
+            return Box::leak(name.into_boxed_str());
+        }
+        "Noto Sans Mono"
+    })
+}
+
+#[cfg(target_os = "linux")]
+fn fc_match_monospace() -> Option<String> {
+    let output = std::process::Command::new("fc-match").args(["-f", "%{family[0]}", "monospace"]).output().ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    let name = String::from_utf8_lossy(&output.stdout).trim().to_owned();
+    (!name.is_empty()).then_some(name)
+}
+
+pub(crate) fn monospace_font_for_window(text_system: &gpui::WindowTextSystem) -> &'static str {
+    #[cfg(not(target_os = "linux"))]
+    {
+        let _ = text_system;
+        monospace_font()
+    }
+    #[cfg(target_os = "linux")]
+    {
+        static RESOLVED: std::sync::OnceLock<&'static str> = std::sync::OnceLock::new();
+        RESOLVED.get_or_init(|| {
+            let available = text_system.all_font_names();
+            if let Some(name) = fc_match_monospace().filter(|name| available.iter().any(|font_name| font_name == name)) {
+                return Box::leak(name.into_boxed_str());
+            }
+            const CANDIDATES: &[&str] = &[
+                "Noto Sans Mono",
+                "DejaVu Sans Mono",
+                "Adwaita Mono",
+                "Liberation Mono",
+                "Ubuntu Mono",
+                "Droid Sans Mono",
+                "Hack",
+                "JetBrains Mono",
+                "Fira Code",
+                "Source Code Pro",
+                "Bitstream Vera Sans Mono",
+                "Courier New",
+            ];
+            for candidate in CANDIDATES {
+                if available.iter().any(|font_name| font_name == candidate) {
+                    return candidate;
+                }
+            }
+            monospace_font()
+        })
+    }
+}
+
+pub(crate) fn resolve_editor_font_family(configured: Option<&str>, text_system: &gpui::WindowTextSystem) -> gpui::SharedString {
+    let trimmed = configured.map(str::trim).filter(|value| !value.is_empty());
+    let Some(family_list) = trimmed else {
+        return gpui::SharedString::from(monospace_font_for_window(text_system));
+    };
+    #[cfg(not(target_os = "macos"))]
+    if family_list == crate::editor::clipboard::DEFAULT_FONT_FAMILY {
+        return gpui::SharedString::from(monospace_font_for_window(text_system));
+    }
+    let available = text_system.all_font_names();
+    for entry in family_list.split(',') {
+        let candidate = entry.trim().trim_matches(|c| c == '\'' || c == '"').trim();
+        if candidate.is_empty()
+            || matches!(
+                candidate.to_ascii_lowercase().as_str(),
+                "monospace" | "sans-serif" | "serif" | "system-ui" | "ui-monospace"
+            )
+        {
+            continue;
+        }
+        if let Some(matched) = available.iter().find(|name| name.eq_ignore_ascii_case(candidate)) {
+            return gpui::SharedString::from(matched.clone());
+        }
+    }
+    gpui::SharedString::from(monospace_font_for_window(text_system))
+}
+
+/// `editor.fontSize` at zoom level 0.
+pub(super) const EDITOR_FONT_SIZE: f32 = 12.;
+>>>>>>> Stashed changes
 /// lineDecorationsWidth 10 plus 16 for the folding controls (editorOptions.ts layout).
 const DECORATIONS_WIDTH: f32 = 26.;
 /// The workbench text editor sets lineNumbersMinChars to 3 (textEditor.ts).
@@ -1162,6 +1263,31 @@ impl Workbench {
             .child(div().absolute().inset_0().invisible().group_hover("breadcrumb-item", |chevron| chevron.visible()).child(self.icon("chevron-right", 16., 16., hover_color)))
     }
 
+    pub(super) fn editor_font_family(&self, window: &Window) -> gpui::SharedString {
+        resolve_editor_font_family(self.setting("editor.fontFamily").as_str(), window.text_system())
+    }
+
+    pub(super) fn editor_font_size_and_line_height(&self) -> (f32, f32) {
+        let base_size = match self.setting("editor.fontSize").as_f64() {
+            Some(size) if size > 0. => (size as f32).clamp(6., 100.),
+            _ => EDITOR_FONT_SIZE,
+        };
+        let raw_line_height = self.setting("editor.lineHeight").as_f64().unwrap_or(0.).clamp(0., 150.) as f32;
+        let base_line_height = match raw_line_height {
+            0. => (1.5 * base_size).round().max(8.),
+            height if height < 8. => (height * base_size).round().max(8.),
+            height => height.round().max(8.),
+        };
+        let zoom = self.editor_zoom.multiplier();
+        (base_size * zoom, base_line_height * zoom)
+    }
+
+    pub(super) fn measure_metrics(&self, window: &Window, line_count: usize, line_numbers: LineNumbers, min_chars: usize) -> EditorMetrics {
+        let (font_size, line_height) = self.editor_font_size_and_line_height();
+        let font_family = self.editor_font_family(window);
+        EditorMetrics::measure_with_font(window, line_count, line_numbers, font_size, line_height, min_chars, font_family.as_ref())
+    }
+
     pub(super) fn editor_metrics(&self, editor: &OpenEditor, window: &mut Window) -> EditorMetrics {
         if self.editors.multi_diff_side(editor.model_id).is_some() {
             return self.multi_diff_editor_metrics(editor, window);
@@ -1169,9 +1295,13 @@ impl Workbench {
         let test_data = editor.document().scheme == crate::testing::TEST_DATA_SCHEME;
         // testResultsOutput.ts and callStackWidget.ts build their editors outside a text editor part: the default lineNumbersMinChars 5.
         let min_chars = if test_data || self.call_stack_frame(editor).is_some() { 5 } else { LINE_NUMBERS_MIN_CHARS };
+<<<<<<< Updated upstream
         // A notebook cell draws with the line height its notebook lays it out with (`notebook_line_height`).
         let editor_font = if editor.document().scheme == crate::notebook::CELL_SCHEME { self.global_editor_font(window) } else { self.editor_font(editor, window) };
         let mut metrics = EditorMetrics::measure_with_min_chars(window, editor_font, editor.document().lines.len(), self.line_numbers(editor), min_chars);
+=======
+        let mut metrics = self.measure_metrics(window, editor.document().lines.len(), self.line_numbers(editor), min_chars);
+>>>>>>> Stashed changes
         // diffEditorEditors.ts `_adjustOptionsForSubEditor`: no folding and no minimap in either side.
         if self.quick_diff_editor_diff(editor).is_some() {
             // The quick diff peek's embedded diff editor keeps the default `lineDecorationsWidth` (10), not '2ch'.
@@ -1185,7 +1315,11 @@ impl Workbench {
             }
         } else if self.editors.active_merge().is_some() {
             // mergeEditor.ts `applyOptions`: glyphMargin false and lineNumbersMinChars 2 in the inputs and the result.
+<<<<<<< Updated upstream
             metrics = EditorMetrics::measure_with_min_chars(window, editor_font, editor.document().lines.len(), self.line_numbers(editor), 2);
+=======
+            metrics = self.measure_metrics(window, editor.document().lines.len(), self.line_numbers(editor), 2);
+>>>>>>> Stashed changes
             metrics.glyph_margin = false;
         } else if self.is_interactive_input(editor) || is_comment_input(editor) {
             // simpleEditorOptions.ts, simpleCommentEditor.ts: lineDecorationsWidth 0 and no folding; the comment
@@ -1274,7 +1408,11 @@ impl Workbench {
         }
         let metrics = self.editor_metrics(editor, window);
         let rows = self.editor_lines(editor, 0..editor.view_line_count(), metrics, window, cx);
+<<<<<<< Updated upstream
         div().flex_1().flex().flex_col().font_family(metrics.font_family).text_size(px(metrics.font_size)).line_height(px(metrics.line_height)).children(rows)
+=======
+        div().flex_1().flex().flex_col().font_family(self.editor_font_family(window)).text_size(px(metrics.font_size)).line_height(px(metrics.line_height)).children(rows)
+>>>>>>> Stashed changes
     }
 
     pub(super) fn text_area(&self, editor: &OpenEditor, window: &mut Window, cx: &mut Context<Self>) -> Stateful<Div> {
@@ -1343,7 +1481,11 @@ impl Workbench {
             .flex_1()
             .relative()
             .overflow_hidden()
+<<<<<<< Updated upstream
             .font_family(metrics.font_family)
+=======
+            .font_family(self.editor_font_family(window))
+>>>>>>> Stashed changes
             .text_size(px(metrics.font_size))
             .line_height(px(metrics.line_height))
             .when(!inactive, |area| area.track_focus(&self.editor_focus))
@@ -3247,6 +3389,7 @@ impl EditorMetrics {
     /// fontInfo.ts `BareFontInfo._create`: the editor zoom scales the font size and line height; then
     /// `typicalHalfwidthCharacterWidth` and `maxDigitWidth` of that font. The line numbers are as wide as the
     /// longest number, at least lineNumbersMinChars digits, rounded, and 0 wide when off (editorOptions.ts).
+<<<<<<< Updated upstream
     pub(super) fn measure(window: &Window, editor_font: EditorFont, line_count: usize, line_numbers: LineNumbers) -> Self {
         Self::measure_with_min_chars(window, editor_font, line_count, line_numbers, LINE_NUMBERS_MIN_CHARS)
     }
@@ -3260,6 +3403,16 @@ impl EditorMetrics {
         // fontMeasurements.ts measures U+FF4D, which the editor font lacks: shaping picks the fallback font.
         let full_width = "\u{ff4d}";
         let run = gpui::TextRun { len: full_width.len(), font: font(family), color: gpui::black(), background_color: None, underline: None, strikethrough: None };
+=======
+    pub(super) fn measure_with_font(window: &Window, line_count: usize, line_numbers: LineNumbers, font_size: f32, line_height: f32, min_chars: usize, editor_font: &str) -> Self {
+        let text_system = window.text_system();
+        let font_id = text_system.resolve_font(&font(editor_font));
+        let advance = |c: char| f32::from(text_system.advance(font_id, px(font_size), c).map(|advance| advance.width).unwrap_or(px(font_size * 0.6)));
+        let max_digit_width = ('0'..='9').map(advance).fold(0., f32::max);
+        // fontMeasurements.ts measures U+FF4D, which the editor font lacks: shaping picks the fallback font.
+        let full_width = "\u{ff4d}";
+        let run = gpui::TextRun { len: full_width.len(), font: font(editor_font), color: gpui::black(), background_color: None, underline: None, strikethrough: None };
+>>>>>>> Stashed changes
         let full_width_advance = f32::from(text_system.shape_line(full_width.into(), px(font_size), &[run], None).width);
         crate::editor::set_full_width_columns(full_width_advance / advance('x'));
         let digits = if line_numbers == LineNumbers::Off { 0 } else { line_count.to_string().len().max(min_chars) };
@@ -3839,6 +3992,22 @@ mod tests {
         cx.run_until_parked();
         let x = |cx: &mut VisualTestContext, selector: &'static str| cx.debug_bounds(selector).unwrap_or_else(|| panic!("{selector} draws")).left();
         assert!(x(cx, "codicon-arrow-down") < x(cx, "codicon-compare-changes"), "Next Conflict before Open Changes");
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[gpui::test]
+    fn editor_metrics_honor_font_size_and_line_height_settings(cx: &mut TestAppContext) {
+        let (dir, workbench, cx) = workbench_in("editor-font-settings", r#"{"editor.fontSize": 18, "editor.lineHeight": 2}"#, cx);
+        let file = dir.join("a.txt");
+        std::fs::write(&file, "hello world\n").unwrap();
+        let (font_size, line_height) = workbench.update_in(cx, |workbench, window, cx| {
+            workbench.open_file(file.clone(), true, window, cx);
+            let editor = workbench.editors.active().expect("open editor");
+            let metrics = workbench.editor_metrics(editor, window);
+            (metrics.font_size, metrics.line_height)
+        });
+        assert_eq!(font_size, 18.);
+        assert_eq!(line_height, 36.);
         std::fs::remove_dir_all(dir).unwrap();
     }
 }

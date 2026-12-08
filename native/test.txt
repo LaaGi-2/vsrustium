@@ -1,0 +1,217 @@
+test dialog::linux::tests::dialog_is_transient_and_answers_the_callers_index ... FAILED
+test settings_import::tests::reads_vs_code_without_the_removed_features ... FAILED
+test settings_import::tests::writes_into_the_profile_keeping_what_it_has ... FAILED
+test system_wide_keybindings::tests::x11_grabs_fail_when_taken_and_report_presses ... FAILED
+test workbench::accessible_view::tests::alt_f1_shows_the_editor_help_and_escape_returns_to_the_editor ... FAILED
+test workbench::explorer_actions::tests::extension_items_follow_the_right_clicked_rows_resource ... FAILED
+test workbench::explorer_actions::tests::the_context_menu_selects_the_row_and_runs_its_items_with_keys_and_clicks ... FAILED
+test workbench::notebook_editor::tests::the_cell_list_takes_the_keyboard_and_enter_and_escape_move_into_and_out_of_a_cell ... FAILED
+test workbench::opener::tests::a_workspace_link_follows_workspace_trust ... FAILED
+test workbench::preferences::tests::the_default_keybindings_file_lists_the_defaults_then_the_unbound_commands ... FAILED
+test workbench::quick_access::tests::the_view_picker_groups_views_by_container_and_opens_the_pick ... FAILED
+test workbench::search_actions::tests::the_history_hint_follows_the_history_keybindings ... FAILED
+test workbench::terminal_editor::tests::the_initial_hint_stays_when_the_terminal_loses_focus ... FAILED
+test workbench::tests::line_operation_keys_edit_the_lines ... FAILED
+test workbench::tests::comment_keys_toggle_the_comments_of_the_file_language ... FAILED
+test workbench::tests::folding_and_cursor_keys_run_through_the_keybindings ... FAILED
+test workbench::unattended_restart::tests::a_locked_screen_keeps_the_machine_awake_until_it_is_unlocked ... FAILED
+
+
+failures:
+
+---- dialog::linux::tests::dialog_is_transient_and_answers_the_callers_index stdout ----
+
+thread 'dialog::linux::tests::dialog_is_transient_and_answers_the_callers_index' (575549) panicked at crates/app/src/dialog/linux.rs:126:86:
+called `Result::unwrap()` on an `Err` value: Window { inner: TypedObjectRef { inner: 0x7f33cc187030, type: GdkWaylandWindow } }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- settings_import::tests::reads_vs_code_without_the_removed_features stdout ----
+
+thread 'settings_import::tests::reads_vs_code_without_the_removed_features' (577068) panicked at crates/app/src/settings_import/tests.rs:29:5:
+assertion `left == right` failed
+  left: ["editor.fontSize", "workbench.colorTheme", "workbench.iconTheme", "github.copilot.enable", "[markdown]"]
+ right: ["editor.fontSize", "workbench.colorTheme", "workbench.iconTheme", "[markdown]"]
+
+---- settings_import::tests::writes_into_the_profile_keeping_what_it_has stdout ----
+
+thread 'settings_import::tests::writes_into_the_profile_keeping_what_it_has' (577069) panicked at crates/app/src/settings_import/tests.rs:59:5:
+assertion `left == right` failed
+  left: Written { settings: 5, keybindings: 0, snippets: 1 }
+ right: Written { settings: 4, keybindings: 0, snippets: 1 }
+
+---- system_wide_keybindings::tests::x11_grabs_fail_when_taken_and_report_presses stdout ----
+
+thread 'system_wide_keybindings::tests::x11_grabs_fail_when_taken_and_report_presses' (577210) panicked at crates/app/src/system_wide_keybindings/tests.rs:192:5:
+assertion failed: !hot_keys.register(&j)
+
+---- workbench::accessible_view::tests::alt_f1_shows_the_editor_help_and_escape_returns_to_the_editor stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+
+thread 'workbench::accessible_view::tests::alt_f1_shows_the_editor_help_and_escape_returns_to_the_editor' (577677) panicked at crates/app/src/workbench/accessible_view.rs:1139:9:
+assertion `left == right` failed
+  left: "Warning: Disk is full, notification, Inspect the response in the accessible view with Shift+Alt+F2"
+ right: "Warning: Disk is full, notification, Inspect the response in the accessible view with Alt+F2"
+
+---- workbench::debug_task_runner::tests::a_failed_pre_launch_task_aborts_the_start_with_on_task_errors_abort stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+writing debug.onTaskErrors: Error while writing to User Settings. Permission denied (os error 13)
+
+thread 'workbench::debug_task_runner::tests::a_failed_pre_launch_task_aborts_the_start_with_on_task_errors_abort' (578555) panicked at crates/app/src/workbench/debug_task_runner.rs:341:9:
+assertion failed: !workbench.read_with(cx, |workbench, _| workbench.debug.initializing)
+
+---- workbench::editor_view::diff_editor_view::tests::the_original_side_draws_its_removed_lines_and_scrolls_both_sides stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+
+thread 'workbench::editor_view::diff_editor_view::tests::the_original_side_draws_its_removed_lines_and_scrolls_both_sides' (579035) panicked at crates/app/src/workbench/editor_view/diff_editor_view/tests.rs:437:5:
+assertion `left == right` failed: the modified side follows
+  left: 0.0
+ right: 250.0
+
+---- workbench::explorer_actions::tests::extension_items_follow_the_right_clicked_rows_resource stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+
+thread 'workbench::explorer_actions::tests::extension_items_follow_the_right_clicked_rows_resource' (579330) panicked at crates/app/src/workbench/explorer_actions/tests.rs:517:5:
+assertion `left == right` failed
+  left: ["Open Text Preview", "Open to the Side", "Open Containing Folder", "Open With...", "Open in Integrated Terminal", "---", "Select for Compare", "---", "Open Timeline", "---", "Cut", "Copy", "---", "Copy Path", "Copy Relative Path", "---", "Rename...", "Delete"]
+ right: ["Open Text Preview", "Open to the Side", "Open With...", "Open Containing Folder", "Open in Integrated Terminal", "---", "Select for Compare", "---", "Open Timeline", "---", "Cut", "Copy", "---", "Copy Path", "Copy Relative Path", "---", "Rename...", "Delete"]
+
+---- workbench::explorer_actions::tests::the_context_menu_selects_the_row_and_runs_its_items_with_keys_and_clicks stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+
+thread 'workbench::explorer_actions::tests::the_context_menu_selects_the_row_and_runs_its_items_with_keys_and_clicks' (579460) panicked at crates/app/src/workbench/explorer_actions/tests.rs:233:5:
+assertion `left == right` failed
+  left: ["Open to the Side", "Open Containing Folder", "Open With...", "Open in Integrated Terminal", "---", "Select for Compare", "---", "Open Timeline", "---", "Cut", "Copy", "---", "Copy Path", "Copy Relative Path", "---", "Rename...", "Delete"]
+ right: ["Open to the Side", "Open With...", "Open Containing Folder", "Open in Integrated Terminal", "---", "Select for Compare", "---", "Open Timeline", "---", "Cut", "Copy", "---", "Copy Path", "Copy Relative Path", "---", "Rename...", "Delete"]
+
+---- workbench::notebook_editor::tests::the_cell_list_takes_the_keyboard_and_enter_and_escape_move_into_and_out_of_a_cell stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+
+thread 'workbench::notebook_editor::tests::the_cell_list_takes_the_keyboard_and_enter_and_escape_move_into_and_out_of_a_cell' (581073) panicked at crates/app/src/workbench/notebook_editor/tests.rs:479:5:
+assertion `left == right` failed
+  left: (0, true, false)
+ right: (1, true, false)
+
+---- workbench::opener::tests::a_workspace_link_follows_workspace_trust stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+
+thread 'workbench::opener::tests::a_workspace_link_follows_workspace_trust' (581219) panicked at crates/app/src/workbench/opener.rs:614:40:
+called `Option::unwrap()` on a `None` value
+
+---- workbench::preferences::tests::the_default_keybindings_file_lists_the_defaults_then_the_unbound_commands stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+
+thread 'workbench::preferences::tests::the_default_keybindings_file_lists_the_defaults_then_the_unbound_commands' (581711) panicked at crates/app/src/workbench/preferences/tests.rs:134:5:
+[
+    "// Override key bindings by placing them into your key bindings file.",
+    "[",
+    "{ \"key\": \"escape escape\",         \"command\": \"workbench.action.exitZenMode\",",
+    "                                     \"when\": \"inZenMode\" },",
+    ...
+    "]",
+    ...
+    "// - workbench.view.extension.test",
+    "// - workbench.view.testing",
+    "// - workench.action.disableTerminalInitialHint",
+]
+
+---- workbench::quick_access::tests::the_view_picker_groups_views_by_container_and_opens_the_pick stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+
+thread 'workbench::quick_access::tests::the_view_picker_groups_views_by_container_and_opens_the_pick' (581874) panicked at vendor/gpui-fast/crates/gpui/src/app.rs:2725:32:
+no state of type vsrustium::AppState exists
+
+---- workbench::search_actions::tests::the_history_hint_follows_the_history_keybindings stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+
+thread 'workbench::search_actions::tests::the_history_hint_follows_the_history_keybindings' (582537) panicked at crates/app/src/workbench/search_actions/tests.rs:467:5:
+assertion failed: workbench.read_with(cx,
+    |workbench, _| workbench.show_history_keybinding_hint())
+
+---- workbench::terminal_editor::tests::the_initial_hint_stays_when_the_terminal_loses_focus stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+
+thread 'workbench::terminal_editor::tests::the_initial_hint_stays_when_the_terminal_loses_focus' (583410) panicked at crates/app/src/workbench/terminal_editor/tests.rs:183:5:
+assertion `left == right` failed
+  left: 263px
+ right: 248.5px
+
+---- workbench::tests::line_operation_keys_edit_the_lines stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+
+thread 'workbench::tests::line_operation_keys_edit_the_lines' (584321) panicked at crates/app/src/workbench.rs:2767:9:
+assertion `left == right` failed: editor.action.copyLinesDownAction
+  left: ["two", "one", "three"]
+ right: ["two", "one", "one", "three"]
+
+---- workbench::tests::comment_keys_toggle_the_comments_of_the_file_language stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+
+thread 'workbench::tests::comment_keys_toggle_the_comments_of_the_file_language' (584295) panicked at crates/app/src/workbench.rs:2732:9:
+assertion `left == right` failed: editor.action.blockComment
+  left: ["let a = 1;", "    let b = 2;"]
+ right: ["/* let a = 1;", "    let b = 2; */"]
+
+---- workbench::tests::folding_and_cursor_keys_run_through_the_keybindings stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+
+thread 'workbench::tests::folding_and_cursor_keys_run_through_the_keybindings' (584303) panicked at crates/app/src/workbench.rs:2570:9:
+assertion `left == right` failed: editor.action.insertCursorBelow
+  left: 1
+ right: 2
+
+---- workbench::unattended_restart::tests::a_locked_screen_keeps_the_machine_awake_until_it_is_unlocked stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+[update] update#setState ready
+
+thread 'workbench::unattended_restart::tests::a_locked_screen_keeps_the_machine_awake_until_it_is_unlocked' (584770) panicked at vendor/gpui-fast/crates/gpui/src/app.rs:2725:32:
+no state of type vsrustium::workbench::unattended_restart::GlobalUnattendedRestart exists
+
+---- workbench::variable_menu::tests::the_variable_and_watch_keys_act_on_the_clicked_row stdout ----
+[update] updates are disabled: NotBuilt
+[update] update#setState disabled
+
+thread 'workbench::variable_menu::tests::the_variable_and_watch_keys_act_on_the_clicked_row' (584924) panicked at crates/app/src/workbench/variable_menu.rs:647:9:
+assertion `left == right` failed
+  left: None
+ right: Some(Variable { session: "s", parent_reference: 4, name: "x", watch: false })
+
+
+failures:
+    dialog::linux::tests::dialog_is_transient_and_answers_the_callers_index
+    settings_import::tests::reads_vs_code_without_the_removed_features
+    settings_import::tests::writes_into_the_profile_keeping_what_it_has
+    system_wide_keybindings::tests::x11_grabs_fail_when_taken_and_report_presses
+    workbench::accessible_view::tests::alt_f1_shows_the_editor_help_and_escape_returns_to_the_editor
+    workbench::debug_task_runner::tests::a_failed_pre_launch_task_aborts_the_start_with_on_task_errors_abort
+    workbench::editor_view::diff_editor_view::tests::the_original_side_draws_its_removed_lines_and_scrolls_both_sides
+    workbench::explorer_actions::tests::extension_items_follow_the_right_clicked_rows_resource
+    workbench::explorer_actions::tests::the_context_menu_selects_the_row_and_runs_its_items_with_keys_and_clicks
+    workbench::notebook_editor::tests::the_cell_list_takes_the_keyboard_and_enter_and_escape_move_into_and_out_of_a_cell
+    workbench::opener::tests::a_workspace_link_follows_workspace_trust
+    workbench::preferences::tests::the_default_keybindings_file_lists_the_defaults_then_the_unbound_commands
+    workbench::quick_access::tests::the_view_picker_groups_views_by_container_and_opens_the_pick
+    workbench::search_actions::tests::the_history_hint_follows_the_history_keybindings
+    workbench::terminal_editor::tests::the_initial_hint_stays_when_the_terminal_loses_focus
+    workbench::tests::comment_keys_toggle_the_comments_of_the_file_language
+    workbench::tests::folding_and_cursor_keys_run_through_the_keybindings
+    workbench::tests::line_operation_keys_edit_the_lines
+    workbench::unattended_restart::tests::a_locked_screen_keeps_the_machine_awake_until_it_is_unlocked
+    workbench::variable_menu::tests::the_variable_and_watch_keys_act_on_the_clicked_row
+
+test result: FAILED. 3761 passed; 20 failed; 21 ignored; 0 measured; 0 filtered out; finished in 155.81s
+

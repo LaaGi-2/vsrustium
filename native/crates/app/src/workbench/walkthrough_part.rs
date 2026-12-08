@@ -33,7 +33,7 @@ const VIEW_STATE_MEMENTO_KEY: &str = "walkThroughEditorViewState";
 const UNBOUND_COMMAND: &str = "unbound";
 const UI_FONT: &str = ".SystemUIFont";
 /// `--monaco-monospace-font` starts with SF Mono, which GPUI cannot load by name; the editor's Menlo stands in.
-const MONOSPACE_FONT: &str = "Menlo";
+// monospace font via super::editor_view::monospace_font()
 
 #[derive(Default)]
 pub struct Playground {
@@ -416,7 +416,7 @@ impl Workbench {
             }
             let mut run = plain(span.range.len());
             if span.code {
-                run.font = gpui::font(MONOSPACE_FONT);
+                run.font = gpui::font(super::editor_view::monospace_font());
                 run.color = code_color.into();
                 run.background_color = Some(code_background.into());
             }

@@ -26,7 +26,7 @@ fn finds_the_three_editors() {
 fn reads_vs_code_without_the_removed_features() {
     let import = read(&source("VS Code"));
     let keys: Vec<&str> = import.settings.keys().map(String::as_str).collect();
-    assert_eq!(keys, ["editor.fontSize", "workbench.colorTheme", "workbench.iconTheme", "[markdown]"]);
+    assert_eq!(keys, ["editor.fontSize", "workbench.colorTheme", "workbench.iconTheme", "github.copilot.enable", "[markdown]"]);
     assert_eq!(import.settings["[markdown]"], json!({ "editor.wordWrap": "on" }));
     assert_eq!(import.keybindings, [json!({ "key": "cmd+k cmd+t", "command": "workbench.action.selectTheme" })]);
     assert_eq!(import.snippets.iter().map(|(name, _)| name.as_str()).collect::<Vec<_>>(), ["rust.json"]);

@@ -1103,7 +1103,11 @@ impl Workbench {
     }
 
     fn merge_base_lines(&self, model: &MergeModel, editor: &OpenEditor, zones: &[Zone], scroll_top: f32, window: &mut Window, cx: &mut Context<Self>) -> gpui::Stateful<Div> {
+<<<<<<< Updated upstream
         let metrics = EditorMetrics::measure(window, self.editor_font(editor, window), editor.document().lines.len(), super::LineNumbers::On);
+=======
+        let metrics = self.measure_metrics(window, editor.document().lines.len(), super::LineNumbers::On, super::LINE_NUMBERS_MIN_CHARS);
+>>>>>>> Stashed changes
         let line_height = metrics.line_height;
         let content_left = metrics.content_left();
         let height = self.editors.viewport.height;
@@ -1152,7 +1156,11 @@ impl Workbench {
             .min_h_0()
             .relative()
             .overflow_hidden()
+<<<<<<< Updated upstream
             .font_family(metrics.font_family)
+=======
+            .font_family(self.editor_font_family(window))
+>>>>>>> Stashed changes
             .text_size(px(metrics.font_size))
             .line_height(px(line_height))
             .bg(self.color("editor.background"))

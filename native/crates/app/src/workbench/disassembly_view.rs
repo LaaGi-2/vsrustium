@@ -263,9 +263,14 @@ impl Workbench {
     }
 
     fn disassembly_text(&self, text: impl Into<gpui::SharedString>) -> Div {
+<<<<<<< Updated upstream
         // `applyFontInfo` with the view's `fontInfo`, from the `editor` configuration.
         let font = self.global_editor_font_info();
         div().font_family(font.family).text_size(px(font.size)).line_height(px(font.line_height)).whitespace_nowrap().child(text.into())
+=======
+        let zoom = self.editor_zoom.multiplier();
+        div().font_family(super::editor_view::monospace_font()).text_size(px(super::editor_view::EDITOR_FONT_SIZE * zoom)).line_height(px(self.disassembly_line_height())).whitespace_nowrap().child(text.into())
+>>>>>>> Stashed changes
     }
 
     fn disassembly_row(&mut self, index: usize, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {

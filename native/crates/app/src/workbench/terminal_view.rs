@@ -1709,12 +1709,22 @@ impl Workbench {
 
     /// `TerminalConfigurationService.getFont`: `terminal.integrated.fontFamily`, else the editor's font.
     fn terminal_metrics(&mut self, window: &Window) -> CellMetrics {
+<<<<<<< Updated upstream
         // The list's first installed family, `monospace` (appended by `getFont`) the port's editor font.
         let family = match self.setting("terminal.integrated.fontFamily") {
             Value::String(family) if !family.is_empty() => family,
             _ => self.global_editor_option(&super::editor_options::FONT_FAMILY),
         };
         let family = super::editor_view::font_info::resolve_family(&family, window);
+=======
+        let family = self.setting("terminal.integrated.fontFamily");
+        let default_mono = super::editor_view::monospace_font_for_window(window.text_system());
+        let family = family
+            .as_str()
+            .and_then(|family| family.split(',').map(|item| item.trim().trim_matches(['\'', '"'])).find(|item| !item.is_empty() && (cfg!(target_os = "macos") || !matches!(*item, "Menlo" | "Monaco"))))
+            .map(str::to_owned)
+            .unwrap_or_else(|| default_mono.to_owned());
+>>>>>>> Stashed changes
         let font_size = self.setting("terminal.integrated.fontSize").as_f64().unwrap_or(12.) as f32;
         let line_height = self.setting("terminal.integrated.lineHeight").as_f64().unwrap_or(1.) as f32;
         let letter_spacing = self.setting("terminal.integrated.letterSpacing").as_f64().unwrap_or(0.) as f32;

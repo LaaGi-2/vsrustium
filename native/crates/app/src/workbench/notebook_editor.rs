@@ -1443,7 +1443,7 @@ impl Workbench {
                     .flex()
                     .items_center()
                     .justify_center()
-                    .font_family(super::editor_view::EDITOR_FONT)
+                    .font_family(super::editor_view::monospace_font())
                     .text_size(px(12.))
                     .text_color(self.color("descriptionForeground"))
                     .child(label),

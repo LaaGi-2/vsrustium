@@ -238,11 +238,14 @@ impl Workbench {
         (actions, keybinding_commands)
     }
 
+    pub(super) fn accounts_visible(&self) -> bool {
+        self.profile_storage.lock().unwrap().get(ACCOUNTS_VISIBILITY_KEY).is_none_or(|value| value != "false")
+    }
+
     /// activitybarPart.ts `fillContextMenuActions` after the containers.
     fn fill_activity_bar_menu(&self, actions: &mut Vec<MenuAction>, context: &HashMap<String, Value>) {
         actions.push(MenuAction::Separator);
-        // Unchecked unless toggled: the port has no accounts UI (port/notes.md), as if upstream's default were false.
-        let accounts_visible = self.profile_storage.lock().unwrap().get(ACCOUNTS_VISIBILITY_KEY) == Some("true");
+        let accounts_visible = self.accounts_visible();
         actions.push(MenuAction::Command { id: "toggleAccountsVisibility".into(), title: "Accounts".into(), enabled: true, checked: accounts_visible, alt: None });
         actions.push(MenuAction::Separator);
         let position_actions = menu_actions(&self.menus, MenuId::ActivityBarPositionMenu, context).into_iter().filter(|action| !matches!(action, MenuAction::Separator)).collect();
@@ -543,10 +546,8 @@ impl Workbench {
             Outcome::done()
         });
         self.commands.register("toggleAccountsVisibility", |workbench, _, _, cx| {
-            let mut storage = workbench.profile_storage.lock().unwrap();
-            let visible = storage.get(ACCOUNTS_VISIBILITY_KEY) == Some("true");
-            storage.set(ACCOUNTS_VISIBILITY_KEY, (!visible).to_string());
-            drop(storage);
+            let visible = workbench.accounts_visible();
+            workbench.profile_storage.lock().unwrap().set(ACCOUNTS_VISIBILITY_KEY, (!visible).to_string());
             cx.notify();
             Outcome::done()
         });
@@ -694,7 +695,7 @@ mod tests {
         cx.run_until_parked();
         let item = |title: &str, checked: bool, keybinding: Option<&str>| (title.to_owned(), true, checked, keybinding.map(str::to_owned));
         let separator = ("---".to_owned(), false, false, None);
-        let rest = [separator.clone(), item("Accounts", false, None), separator, item("Activity Bar Position >", false, None), item("Activity Bar Size >", false, None), item("Move Primary Side Bar Right", false, None)];
+        let rest = [separator.clone(), item("Accounts", true, None), separator, item("Activity Bar Position >", false, None), item("Activity Bar Size >", false, None), item("Move Primary Side Bar Right", false, None)];
         let keys = if matches!(crate::keybindings::OS, crate::keybindings::Os::Macintosh) { ["⇧⌘E", "⇧⌘F", "⌃⇧G", "⇧⌘D", "⇧⌘X"] } else { ["Ctrl+Shift+E", "Ctrl+Shift+F", "Ctrl+Shift+G", "Ctrl+Shift+D", "Ctrl+Shift+X"] };
         let containers = [item("Explorer", true, Some(keys[0])), item("Search", true, Some(keys[1])), item("Source Control", true, Some(keys[2])), item("Run and Debug", true, Some(keys[3])), item("Extensions", true, Some(keys[4]))];
         assert_eq!(right_click_activity_bar(&workbench, cx), [containers.as_slice(), rest.as_slice()].concat());

@@ -608,7 +608,7 @@ impl Workbench {
                 .px(px(12.))
                 .flex()
                 .items_center()
-                .font_family("Menlo")
+                .font_family(super::editor_view::monospace_font())
                 // review.css asks 600; the reference draws Menlo, which has no semibold, at its regular weight.
                 .font_weight(gpui::FontWeight::MEDIUM)
                 .whitespace_nowrap()
@@ -819,7 +819,11 @@ impl Workbench {
                 .top(px(6.))
                 .left(px(12. + metrics.content_left()))
                 .whitespace_nowrap()
+<<<<<<< Updated upstream
                 .font_family(metrics.font_family)
+=======
+                .font_family(super::editor_view::monospace_font())
+>>>>>>> Stashed changes
                 .text_size(px(metrics.font_size))
                 .line_height(px(metrics.line_height))
                 .text_color(self.color("editor.placeholder.foreground"))

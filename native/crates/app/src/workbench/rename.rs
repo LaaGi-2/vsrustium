@@ -18,6 +18,10 @@ use crate::notifications::{Notification, Severity};
 use crate::workbench::editor_options::RENAME_ENABLE_PREVIEW;
 
 pub(super) const REGISTER: &str = "$registerRenameSupport";
+<<<<<<< Updated upstream
+=======
+const EDITOR_FONT_SIZE: f32 = 12.;
+>>>>>>> Stashed changes
 /// `RenameCandidateView.getLayoutInfo`: a candidate row's height is the line height and 2px above and below.
 const CANDIDATE_PADDING: f32 = 2.;
 
@@ -447,9 +451,15 @@ impl Workbench {
                     .w(px(184.))
                     .h(px(font.line_height))
                     .flex()
+<<<<<<< Updated upstream
                     .font_family(font.family)
                     .text_size(px(font.size))
                     .line_height(px(font.line_height))
+=======
+                    .font_family(super::editor_view::monospace_font())
+                    .text_size(px(EDITOR_FONT_SIZE * zoom))
+                    .line_height(px(LINE_HEIGHT * zoom))
+>>>>>>> Stashed changes
                     .child(self.input_text(InputId::Rename, InputLook { password: false, placeholder: None, focused }, cx)),
             );
         let shadow = self.theme.color("widget.shadow");

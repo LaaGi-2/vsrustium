@@ -466,10 +466,32 @@ const SHIFT: usize = 1;
 const ALT: usize = 2;
 const META: usize = 3;
 
+<<<<<<< Updated upstream
 /// `wordMatchesCtrlModifier`, `wordMatchesShiftModifier`, `wordMatchesAltModifier` and `wordMatchesMetaModifier`
 /// (`CTRL` to `META`): the UI, aria or user settings label of `os`, and `option` for Alt and `meta` for Meta.
 fn is_modifier_word(os: Os, modifier: usize, word: &str) -> bool {
     let extra = ["", "", "option", "meta"][modifier];
     let labels = [keybindings::ui_modifier_labels(os).0[modifier], keybindings::aria_modifier_labels(os)[modifier], keybindings::user_settings_modifier_labels(os)[modifier], extra];
     labels.iter().any(|label| !label.is_empty() && label.to_lowercase() == word.to_lowercase())
+=======
+/// The macOS modifier labels of the UI, aria and user settings label providers, plus upstream's extra words.
+fn is_one_of(word: &str, labels: &[&str]) -> bool {
+    labels.iter().any(|label| label.to_lowercase() == word.to_lowercase())
+}
+
+fn is_alt(word: &str) -> bool {
+    is_one_of(word, &["⌥", "Option", "alt", "option"])
+}
+
+fn is_ctrl(word: &str) -> bool {
+    is_one_of(word, &["\u{2303}", "Control", "ctrl"])
+}
+
+fn is_meta(word: &str) -> bool {
+    is_one_of(word, &["⌘", "Command", "cmd", "meta", "Super", "Windows"])
+}
+
+fn is_shift(word: &str) -> bool {
+    is_one_of(word, &["⇧", "Shift", "shift"])
+>>>>>>> Stashed changes
 }

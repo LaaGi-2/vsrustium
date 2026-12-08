@@ -690,7 +690,7 @@ impl Workbench {
             (false, _) => 0.,
             (true, false) => {
                 let prompt = if thread.comments.is_empty() { "Type a new comment" } else { "Reply..." };
-                FORM_MARGINS + ui_text_width(prompt, "Menlo", gpui::FontWeight::MEDIUM, window) + REPLY_BUTTON_CHROME
+                FORM_MARGINS + ui_text_width(prompt, super::editor_view::monospace_font(), gpui::FontWeight::MEDIUM, window) + REPLY_BUTTON_CHROME
             }
             (true, true) => {
                 let buttons = menu_actions(&self.menus, MenuId::CommentThreadActions, &context).into_iter().filter_map(|action| match action {

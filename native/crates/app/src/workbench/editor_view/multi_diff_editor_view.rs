@@ -739,7 +739,11 @@ impl Workbench {
     }
 
     fn multi_diff_line_height(&self) -> f32 {
+<<<<<<< Updated upstream
         self.global_editor_font_info().line_height
+=======
+        self.editor_font_size_and_line_height().1
+>>>>>>> Stashed changes
     }
 
     /// A side's lines: an empty model without a resource, none while its model is not open.
@@ -1230,7 +1234,11 @@ impl Workbench {
             .relative()
             .overflow_hidden()
             .bg(self.color("multiDiffEditor.background"))
+<<<<<<< Updated upstream
             .font_family(self.global_editor_font(window).family)
+=======
+            .font_family(self.editor_font_family(window))
+>>>>>>> Stashed changes
             .child(measure)
             .children(editors)
             .children(rows)
@@ -1246,7 +1254,11 @@ impl Workbench {
     /// A file's editor metrics: line numbers as wide as the longer side's last number.
     fn multi_diff_metrics(&self, file: &FileDiff, window: &Window) -> EditorMetrics {
         let line_count = [&file.original, &file.modified].into_iter().filter_map(|side| self.multi_diff_lines(side)).map(|lines| lines.len()).max().unwrap_or(1);
+<<<<<<< Updated upstream
         let mut metrics = EditorMetrics::measure_with_min_chars(window, self.global_editor_font(window), line_count, super::LineNumbers::On, LINE_NUMBERS_MIN_CHARS);
+=======
+        let mut metrics = self.measure_metrics(window, line_count, super::LineNumbers::On, LINE_NUMBERS_MIN_CHARS);
+>>>>>>> Stashed changes
         metrics.decorations_width = LINE_DECORATIONS_WIDTH;
         metrics
     }

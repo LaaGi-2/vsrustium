@@ -28,6 +28,7 @@ pub enum Os {
     Linux,
 }
 
+<<<<<<< Updated upstream
 /// platform.ts `OS`: this build's, Linux for every OS that is neither macOS nor Windows.
 pub const OS: Os = if cfg!(target_os = "macos") {
     Os::Macintosh
@@ -38,6 +39,18 @@ pub const OS: Os = if cfg!(target_os = "macos") {
 };
 
 /// GPUI's `secondary`: cmd on macOS, ctrl elsewhere, as `KeyMod.CtrlCmd`.
+=======
+/// This build's `OS`.
+pub const OS: Os = if cfg!(target_os = "windows") {
+    Os::Windows
+} else if cfg!(target_os = "linux") {
+    Os::Linux
+} else {
+    Os::Macintosh
+};
+
+/// GPUI parses `secondary` as cmd on macOS and ctrl on Windows/Linux.
+>>>>>>> Stashed changes
 #[cfg(test)]
 pub fn primary_keys(keys: &str) -> String {
     keys.replace("secondary-", if OS == Os::Macintosh { "cmd-" } else { "ctrl-" })

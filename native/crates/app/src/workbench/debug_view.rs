@@ -122,8 +122,6 @@ impl DebugView {
 
 const ROW_HEIGHT: f32 = 22.;
 /// debug.contribution.css: `.debug-pane` and `.debug-hover-widget` `.expression` labels use `--monaco-monospace-font` at 11px on
-/// macOS; its first family, SF Mono, GPUI cannot load by name, so the editor's Menlo stands in as in walkthrough_part.rs.
-pub(super) const EXPRESSION_FONT: &str = "Menlo";
 pub(super) const EXPRESSION_FONT_SIZE: f32 = 11.;
 const INDENT: f32 = 8.;
 /// A tree row with its depth and whether it is selected, for the indent guides.
@@ -620,7 +618,7 @@ impl Workbench {
                 false => VariableMenuRow::Variable { menu: MenuId::DebugVariablesContext, session: session.to_owned(), parent_reference: reference, variable: variable.clone() },
             };
             let actions = self.row_action_bar(self.row_shows_actions(&key)).child(self.variable_inline_actions(&menu_row, window, cx)).children(self.visualizer_actions(&visualizer_row, cx));
-            let mut row = self.debug_row(key.clone(), depth, expandable.then_some(expanded), self.row_selected(&key), list_focused, cx).group(group).child(self.expression_label(variable, &[], lazy_button).font_family(EXPRESSION_FONT).text_size(px(EXPRESSION_FONT_SIZE))).child(actions);
+            let mut row = self.debug_row(key.clone(), depth, expandable.then_some(expanded), self.row_selected(&key), list_focused, cx).group(group).child(self.expression_label(variable, &[], lazy_button).font_family(super::editor_view::monospace_font()).text_size(px(EXPRESSION_FONT_SIZE))).child(actions);
             // variablesView.ts `onMouseDblClick`: a variable that `canSetExpressionValue` opens its value's input.
             let editable = !in_watch && self.can_set_variable_value(variable);
             row = row.on_click(cx.listener(move |workbench, event: &ClickEvent, window, cx| {
@@ -686,7 +684,7 @@ impl Workbench {
             let (row_key, session_id, reference, id) = (key.clone(), session.clone(), value.variables_reference, expression.id.clone());
             let menu_row = VariableMenuRow::WatchExpression { id: expression.id.clone(), name: expression.name.clone() };
             let actions = self.row_action_bar(self.row_shows_actions(&key)).child(self.variable_inline_actions(&menu_row, window, cx));
-            let mut row = self.debug_row(key.clone(), 0, expandable.then_some(expanded), self.row_selected(&key), list_focused, cx).child(self.expression_label(&Variable { name: expression.name.clone(), ..value.clone() }, &[], None).debug_selector(|| format!("{key}/label")).font_family(EXPRESSION_FONT).text_size(px(EXPRESSION_FONT_SIZE))).child(actions);
+            let mut row = self.debug_row(key.clone(), 0, expandable.then_some(expanded), self.row_selected(&key), list_focused, cx).child(self.expression_label(&Variable { name: expression.name.clone(), ..value.clone() }, &[], None).debug_selector(|| format!("{key}/label")).font_family(super::editor_view::monospace_font()).text_size(px(EXPRESSION_FONT_SIZE))).child(actions);
             row = row.on_click(cx.listener(move |workbench, event: &ClickEvent, window, cx| {
                 if event.click_count() == 2 {
                     workbench.start_debug_view_edit(Editing::Watch(id.clone()), window, cx);
@@ -787,7 +785,7 @@ impl Workbench {
                         .debug_row(format!("frame/{}/{}", session.id, frame.id), frame_depth, None, focused, list_focused, cx)
                         .when(frame.deemphasized(), |row| row.opacity(0.7))
                         .overflow_hidden()
-                        .child(div().flex_1().flex_shrink_0().whitespace_nowrap().font_family(EXPRESSION_FONT).text_size(px(EXPRESSION_FONT_SIZE)).child(frame.name.clone()))
+                        .child(div().flex_1().flex_shrink_0().whitespace_nowrap().font_family(super::editor_view::monospace_font()).text_size(px(EXPRESSION_FONT_SIZE)).child(frame.name.clone()))
                         .child(self.frame_file(frame, focused))
                         .on_mouse_down(MouseButton::Right, frame_menu)
                         .on_click(cx.listener(move |workbench, _: &ClickEvent, window, cx| {
@@ -1384,7 +1382,7 @@ mod tests {
         let wide_width = cx.debug_bounds("watch/wide/label").expect("the wide watch row's label").size.width;
         let menlo = cx.update(|window, _| {
             let text = format!("{wide} =not available");
-            let run = gpui::TextRun { len: text.len(), font: gpui::font(EXPRESSION_FONT), color: gpui::black(), background_color: None, underline: None, strikethrough: None };
+            let run = gpui::TextRun { len: text.len(), font: gpui::font(crate::workbench::editor_view::monospace_font()), color: gpui::black(), background_color: None, underline: None, strikethrough: None };
             window.text_system().shape_line(text.into(), px(EXPRESSION_FONT_SIZE), &[run], None).width
         });
         assert_eq!((narrow_width, wide_width), (wide_width, (menlo + px(6.)).round()));

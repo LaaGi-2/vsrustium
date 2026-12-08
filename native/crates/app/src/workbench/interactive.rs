@@ -444,7 +444,11 @@ impl Workbench {
                 .flex()
                 .items_center()
                 .whitespace_nowrap()
+<<<<<<< Updated upstream
                 .font_family(metrics.font_family)
+=======
+                .font_family(super::editor_view::monospace_font())
+>>>>>>> Stashed changes
                 .text_size(px(metrics.font_size))
                 .text_color(placeholder)
                 .child(italic("Press "))

@@ -18,8 +18,9 @@ impl ScannedExtension {
     }
 }
 
-/// Built-in extension folders the port does not ship: sign-in, AI, and Microsoft tunnels (port/notes.md).
-pub const REMOVED_BUILTINS: [&str; 5] = ["copilot", "github-authentication", "microsoft-authentication", "prompt-basics", "tunnel-forwarding"];
+/// Built-in extension folders the port does not ship: Microsoft sign-in, prompt files and Microsoft tunnels (port/notes.md).
+/// `copilot` and `github-authentication` are scanned again: Copilot signs in with the `github` authentication provider.
+pub const REMOVED_BUILTINS: [&str; 3] = ["microsoft-authentication", "prompt-basics", "tunnel-forwarding"];
 /// Upstream's product leaves these out too (build/lib/extensions.ts excludedExtensions); api-tests load theirs as development extensions.
 const TEST_BUILTINS: [&str; 4] = ["vscode-api-tests", "vscode-colorize-tests", "vscode-colorize-perf-tests", "vscode-test-resolver"];
 
@@ -116,7 +117,7 @@ mod tests {
     #[test]
     fn skips_removed_builtins() {
         let dir = std::env::temp_dir().join(format!("scan-removed-{}", std::process::id()));
-        for name in ["copilot", "git", "vscode-api-tests"] {
+        for name in ["tunnel-forwarding", "git", "vscode-api-tests"] {
             std::fs::create_dir_all(dir.join(name)).unwrap();
             std::fs::write(dir.join(name).join("package.json"), format!(r#"{{"name":"{name}","publisher":"vscode"}}"#)).unwrap();
         }

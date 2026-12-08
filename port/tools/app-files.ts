@@ -155,7 +155,14 @@ export async function rebuildNativeModule(file: string, app: string, copiedEntri
 	cpSync(join(copiedEntries.get(entryId)!, 'node_modules'), nodeModules, { recursive: true, dereference: true });
 	let packageDir = dirname(join(nodeModules, ...rest));
 	while (!existsSync(join(packageDir, 'binding.gyp'))) {
-		packageDir = dirname(packageDir);
+		const parent = dirname(packageDir);
+		if (parent === packageDir) {
+			rmSync(file);
+			console.log(`removed ${relative(app, file)}: no binding.gyp source to rebuild for this platform`);
+			rmSync(scratch, { recursive: true, force: true });
+			return;
+		}
+		packageDir = parent;
 	}
 	const nodeGyp = await installNodeGyp();
 	await Bun.$`${nodeGyp} rebuild ${nodeGypArgs}`.cwd(packageDir).quiet();

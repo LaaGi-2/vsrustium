@@ -237,10 +237,13 @@ impl Workbench {
             Outcome::done()
         });
         self.commands.register("editor.action.insertFinalNewLine", |workbench, _, _, cx| workbench.run_on_active_editor(OpenEditor::insert_final_new_line, cx));
-        let zooms: [(&str, fn(f32) -> f32); 3] = [
+        let zooms: [(&str, fn(f32) -> f32); 6] = [
             ("editor.action.fontZoomIn", |level| level + 1.),
             ("editor.action.fontZoomOut", |level| level - 1.),
             ("editor.action.fontZoomReset", |_| 0.),
+            ("workbench.action.zoomIn", |level| level + 1.),
+            ("workbench.action.zoomOut", |level| level - 1.),
+            ("workbench.action.zoomReset", |_| 0.),
         ];
         for (id, level) in zooms {
             self.commands.register(id, move |workbench, _, _, cx| {

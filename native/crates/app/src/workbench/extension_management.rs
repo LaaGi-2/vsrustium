@@ -669,6 +669,7 @@ impl Workbench {
         crate::extension_point_messages::report(&running);
         self.host.set_running_extensions(&running);
         self.extensions = running;
+        self.send_inline_completions_unification();
         // workbenchThemeService.ts: a theme registry change restores the themes the settings name, which an install may have brought.
         self.restore_color_theme(cx);
         self.restore_file_icon_theme();

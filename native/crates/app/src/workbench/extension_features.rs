@@ -592,7 +592,7 @@ impl Workbench {
                     .flex()
                     .items_center()
                     .child(div().size(px(10.4)).mx(px(2.6)).border(px(1.3)).border_color(border).bg(*color))
-                    .child(div().font_family("Menlo").text_size(px(11.7)).bg(CODE_BACKGROUND).rounded(px(4.)).px(px(4.)).py(px(1.)).child(format_hex(*color)))
+                    .child(div().font_family(super::editor_view::monospace_font()).text_size(px(11.7)).bg(CODE_BACKGROUND).rounded(px(4.)).px(px(4.)).py(px(1.)).child(format_hex(*color)))
                     .into_any_element()
             }
         }

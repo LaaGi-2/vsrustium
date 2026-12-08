@@ -8,7 +8,7 @@ use serde_json::{Value, json};
 
 use super::Workbench;
 use super::debug_service::{answer, on_workbench};
-use super::debug_view::{EXPRESSION_FONT, EXPRESSION_FONT_SIZE, Editing};
+use super::debug_view::{EXPRESSION_FONT_SIZE, Editing};
 use super::hover::{HoverContent, HoverOptions};
 use super::variable_menu::{VariableMenuRow, protocol_variable};
 use crate::commands::Outcome;
@@ -345,7 +345,7 @@ impl Workbench {
                     .min_w_0()
                     .overflow_hidden()
                     .whitespace_nowrap()
-                    .font_family(EXPRESSION_FONT)
+                    .font_family(super::editor_view::monospace_font())
                     .text_size(px(EXPRESSION_FONT_SIZE))
                     .child(div().text_color(self.color("debugTokenExpression.name")).child(text))
                     .child(div().ml(px(6.)).text_color(value_color).overflow_hidden().text_ellipsis().child(description.to_owned())),

@@ -1,0 +1,60 @@
+--- a/crates/app/src/main.rs
++++ b/crates/app/src/main.rs
+@@ -601,6 +601,7 @@
+                 extension_point_messages::report(&extensions);
+                 workbench.host.set_running_extensions(&extensions);
+                 workbench.extensions = extensions.clone();
++                workbench.send_inline_completions_unification();
+                 workbench.start_tasks();
+                 if let Some(folder) = &export_default_keybindings {
+                     match workbench.export_default_keybindings(folder) {
+--- a/crates/app/src/workbench/inline_completions.rs
++++ b/crates/app/src/workbench/inline_completions.rs
+@@ -146,6 +146,17 @@
+         self.settings.lock().unwrap().registry.inline_completion_providers = matchers;
+     }
+ 
++    /// inlineCompletionsUnification.ts `_update` for the host's `languages.inlineCompletionsUnificationState`, without the
++    /// experiment service: the unified GitHub Copilot Chat extension registers its inline completion provider only
++    /// when `extensionUnification` is set, which `chat.extensionUnification.enabled` (default on) and the absence of the
++    /// separate GitHub Copilot extension decide. Sent when the host's extensions are set or change.
++    pub(crate) fn send_inline_completions_unification(&mut self) {
++        let has = |id: &str| self.extensions.iter().any(|extension| extension.id.eq_ignore_ascii_case(id));
++        let unified = self.setting("chat.extensionUnification.enabled") != json!(false) && has("github.copilot-chat") && !has("github.copilot");
++        let state = json!({ "codeUnification": false, "modelUnification": false, "extensionUnification": unified, "expAssignments": [] });
++        self.host.send("ExtHostLanguageFeatures", "$acceptInlineCompletionsUnificationState", vec![state]);
++    }
++
+     pub(super) fn register_inline_completions(&mut self) {
+         self.commands.register("editor.action.inlineSuggest.trigger", |workbench, _, _, cx| {
+             workbench.inline_completions.active = true;
+--- a/crates/app/src/workbench/extension_management.rs
++++ b/crates/app/src/workbench/extension_management.rs
+@@ -669,6 +669,7 @@
+         crate::extension_point_messages::report(&running);
+         self.host.set_running_extensions(&running);
+         self.extensions = running;
++        self.send_inline_completions_unification();
+         // workbenchThemeService.ts: a theme registry change restores the themes the settings name, which an install may have brought.
+         self.restore_color_theme(cx);
+         self.restore_file_icon_theme();
+--- a/crates/app/src/settings_import/tests.rs
++++ b/crates/app/src/settings_import/tests.rs
+@@ -26,7 +26,7 @@
+ fn reads_vs_code_without_the_removed_features() {
+     let import = read(&source("VS Code"));
+     let keys: Vec<&str> = import.settings.keys().map(String::as_str).collect();
+-    assert_eq!(keys, ["editor.fontSize", "workbench.colorTheme", "workbench.iconTheme", "[markdown]"]);
++    assert_eq!(keys, ["editor.fontSize", "workbench.colorTheme", "workbench.iconTheme", "github.copilot.enable", "[markdown]"]);
+     assert_eq!(import.settings["[markdown]"], json!({ "editor.wordWrap": "on" }));
+     assert_eq!(import.keybindings, [json!({ "key": "cmd+k cmd+t", "command": "workbench.action.selectTheme" })]);
+     assert_eq!(import.snippets.iter().map(|(name, _)| name.as_str()).collect::<Vec<_>>(), ["rust.json"]);
+@@ -56,7 +56,7 @@
+     let target = Target { settings: &root.join("settings.json"), keybindings: &root.join("keybindings.json"), snippets_home: &root.join("snippets") };
+ 
+     let written = write(&read(&source("VS Code")), &target, &configuration).unwrap();
+-    assert_eq!(written, Written { settings: 4, keybindings: 0, snippets: 1 });
++    assert_eq!(written, Written { settings: 5, keybindings: 0, snippets: 1 });
+     let written = write(&read(&source("Cursor")), &target, &configuration).unwrap();
+     assert_eq!(written, Written { settings: 2, keybindings: 1, snippets: 0 });
+ 

@@ -404,7 +404,7 @@ impl Workbench {
         }
     }
 
-    pub(super) fn setting(&self, key: &str) -> Value {
+    pub(crate) fn setting(&self, key: &str) -> Value {
         self.settings.lock().unwrap().get_value(Some(key), &Overrides::default()).unwrap_or(Value::Null)
     }
 

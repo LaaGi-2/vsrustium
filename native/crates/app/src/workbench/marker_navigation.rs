@@ -21,6 +21,10 @@ use crate::markers::{ERROR, INFO, Marker, MarkerService, ReadOptions, WARNING};
 const ARROW_HEIGHT: f32 = 6.;
 const FRAME_WIDTH: f32 = 1.;
 const UI_FONT: &str = ".SystemUIFont";
+<<<<<<< Updated upstream
+=======
+// monospace font via super::editor_view::monospace_font()
+>>>>>>> Stashed changes
 
 /// A 1-based line and UTF-16 column, as markers count.
 type MarkerPosition = (usize, usize);
@@ -518,7 +522,11 @@ impl Workbench {
             .overflow_scroll()
             .track_scroll(&self.marker_navigation.scroll)
             .when(stale, |body| body.opacity(0.6).italic())
+<<<<<<< Updated upstream
             .child(div().pt(px(8.)).pr(px(12.)).pl(px(20.)).whitespace_nowrap().font_family(font.family).text_size(px(font.size)).line_height(px(font.line_height)).child(message).child(related_block));
+=======
+            .child(div().pt(px(8.)).pr(px(12.)).pl(px(20.)).whitespace_nowrap().font_family(super::editor_view::monospace_font()).text_size(px(12.)).line_height(px(LINE_HEIGHT)).child(message).child(related_block));
+>>>>>>> Stashed changes
         div().relative().size_full().child(body).child(self.list_scroll_layer(super::list_scroll::ListId::MarkerMessage, cx))
     }
 

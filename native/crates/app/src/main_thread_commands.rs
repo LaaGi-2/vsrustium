@@ -110,12 +110,26 @@ fn route(proxy: &str, method: &str) -> Option<(Path, Handler)> {
             if let Some(replaced) = workbench.extension_commands.insert(id.clone(), registration) {
                 workbench.commands.dispose(&id, replaced);
             }
+<<<<<<< Updated upstream
             Outcome::done()
         }),
         ("MainThreadCommands", "$unregisterCommand") => (Forwarded, |workbench, request, _, _| {
             let id = arg(&request, 0).as_str().unwrap_or_default().to_owned();
             if let Some(registration) = workbench.extension_commands.remove(&id) {
                 workbench.commands.dispose(&id, registration);
+=======
+            ("MainThreadQuickDiff", method) => self.handle_quick_diff_request(method, &request.args, cx),
+            ("MainThreadTimeline", method) => self.handle_timeline_request(method, &request.args, cx),
+            ("MainThreadComments", method) => self.handle_comments_request(method, &request.args, window, cx),
+            ("MainThreadAuthentication", method) => self.handle_authentication_request(method, &request.args, cx),
+            ("MainThreadGitHub", method) => self.handle_github_request(method, &request.args, cx),
+            ("MainThreadWebviewViews", method) => self.handle_webview_views_request(method, &request.args, window, cx),
+            ("MainThreadCustomEditors", method) => self.handle_custom_editors_request(method, &request.args, window, cx),
+            ("MainThreadStatusBar", "$setEntry") => self.set_extension_status_entry(&request.args, cx),
+            ("MainThreadLanguages", "$setLanguageStatus") => {
+                self.set_language_status(request.args[0].as_u64().unwrap_or_default(), request.args[1].clone(), cx);
+                Outcome::done()
+>>>>>>> Stashed changes
             }
             Outcome::done()
         }),

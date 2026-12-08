@@ -158,6 +158,7 @@ impl Workbench {
         let change = self.settings.lock().unwrap().set_registry(config::registry::Registry::with_extensions(&described));
         self.observe_relaunch_settings();
         self.status_entries = crate::main_thread_status_bar::static_entries(&extensions);
+        self.ensure_copilot_status_entry(cx);
         self.set_running_extensions(extensions, cx);
         self.configuration_changed(&change, before, cx);
     }

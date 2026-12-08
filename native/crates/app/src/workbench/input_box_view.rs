@@ -38,6 +38,7 @@ pub enum InputId {
     OutputFilter,
     ProblemsFilter,
     ScmInput,
+    CopilotChat,
     ExtensionsSearch,
     SettingsSearch,
     SettingsValue,
@@ -60,7 +61,7 @@ pub enum InputId {
     Dialog(usize),
 }
 
-const INPUTS: [InputId; 31] = [
+const INPUTS: [InputId; 32] = [
     InputId::QuickInput,
     InputId::Explorer,
     InputId::ExplorerFind,
@@ -74,6 +75,7 @@ const INPUTS: [InputId; 31] = [
     InputId::OutputFilter,
     InputId::ProblemsFilter,
     InputId::ScmInput,
+    InputId::CopilotChat,
     InputId::ExtensionsSearch,
     InputId::SettingsSearch,
     InputId::SettingsValue,
@@ -199,6 +201,7 @@ impl Workbench {
             InputId::OutputFilter => &self.output_view.filter_view,
             InputId::ProblemsFilter => &self.problems.filter_view,
             InputId::ScmInput => &self.scm.input_view,
+            InputId::CopilotChat => &self.copilot_chat.input_view,
             InputId::ExtensionsSearch => &self.extensions_viewlet.search_view,
             InputId::SettingsSearch => &self.settings_editor.search_view,
             InputId::SettingsValue => &self.settings_editor.value_view,
@@ -238,6 +241,7 @@ impl Workbench {
             InputId::OutputFilter => &mut self.output_view.filter_view,
             InputId::ProblemsFilter => &mut self.problems.filter_view,
             InputId::ScmInput => &mut self.scm.input_view,
+            InputId::CopilotChat => &mut self.copilot_chat.input_view,
             InputId::ExtensionsSearch => &mut self.extensions_viewlet.search_view,
             InputId::SettingsSearch => &mut self.settings_editor.search_view,
             InputId::SettingsValue => &mut self.settings_editor.value_view,
@@ -283,6 +287,7 @@ impl Workbench {
             InputId::OutputFilter => &self.output_view.filter_focus,
             InputId::ProblemsFilter => &self.problems.filter_focus,
             InputId::ScmInput => &self.scm.input_focus,
+            InputId::CopilotChat => &self.copilot_chat.input_focus,
             InputId::ExtensionsSearch => &self.extensions_viewlet.search_focus,
             InputId::SettingsSearch => &self.settings_editor.search_focus,
             InputId::SettingsValue => &self.settings_editor.value_focus,
@@ -322,6 +327,7 @@ impl Workbench {
             InputId::OutputFilter => Some(&self.output_view.filter),
             InputId::ProblemsFilter => Some(&self.problems.filter),
             InputId::ScmInput => Some(&self.scm.input),
+            InputId::CopilotChat => Some(&self.copilot_chat.input),
             InputId::ExtensionsSearch => Some(&self.extensions_viewlet.search),
             InputId::SettingsSearch => Some(&self.settings_editor.search),
             InputId::SettingsValue => self.settings_editor.value.as_ref().map(|(_, input)| input),
@@ -424,6 +430,10 @@ impl Workbench {
                 self.edit_scm_input(edit, window, cx);
                 Outcome::done()
             }
+            InputId::CopilotChat => {
+                self.edit_copilot_chat_input(edit, cx);
+                Outcome::done()
+            }
             InputId::ExtensionsSearch => {
                 self.edit_extensions_search(edit, window, cx);
                 Outcome::done()
@@ -505,7 +515,7 @@ impl Workbench {
     /// inputs that are code editors with simpleEditorOptions.ts's `cursorBlinking` keep it under "solid", and in a
     /// screenshot as ref-screenshot's `editor.cursorBlinking: solid` does.
     pub(super) fn input_caret_on(&self, id: InputId, since_moved: Duration) -> bool {
-        let code_editor = matches!(id, InputId::SettingsSearch | InputId::ExtensionsSearch | InputId::ScmInput | InputId::DebugConsole | InputId::BreakpointWidget);
+        let code_editor = matches!(id, InputId::SettingsSearch | InputId::ExtensionsSearch | InputId::ScmInput | InputId::CopilotChat | InputId::DebugConsole | InputId::BreakpointWidget);
         if code_editor {
             if self.input_carets_hidden || self.global_editor_option(&CURSOR_BLINKING) == "solid" {
                 return true;
@@ -745,6 +755,7 @@ impl Workbench {
                 InputId::OutputFilter => "output-filter-text".into(),
                 InputId::ProblemsFilter => "problems-filter-text".into(),
                 InputId::ScmInput => "scm-input-text".into(),
+                InputId::CopilotChat => "copilot-chat-input-text".into(),
                 InputId::ExtensionsSearch => "extensions-search-text".into(),
                 InputId::SettingsSearch => "settings-search-text".into(),
                 InputId::SettingsValue => "settings-value-text".into(),

@@ -31,6 +31,12 @@
 {"key":"backspace","command":"deleteLeft","when":"textInputFocus"},
 {"key":"delete","command":"deleteRight","when":"textInputFocus"},
 {"key":"ctrl+a","command":"editor.action.selectAll"},
+<<<<<<< Updated upstream
+=======
+{"key":"ctrl+c","command":"execCopy"},
+{"key":"ctrl+x","command":"execCut"},
+{"key":"ctrl+v","command":"execPaste"},
+>>>>>>> Stashed changes
 {"key":"ctrl+l","command":"expandLineSelection","when":"textInputFocus"},
 {"key":"shift+tab","command":"outdent","when":"editorTextFocus && !editorReadonly && !editorTabMovesFocus"},
 {"key":"ctrl+shift+z","command":"redo"},
@@ -83,7 +89,10 @@
 {"key":"shift+f7","command":"editor.action.accessibleDiffViewer.prev","when":"isInDiffEditor"},
 {"key":"ctrl+k ctrl+c","command":"editor.action.addCommentLine","when":"editorTextFocus && !editorReadonly"},
 {"key":"ctrl+d","command":"editor.action.addSelectionToNextFindMatch","when":"editorFocus"},
+<<<<<<< Updated upstream
 {"key":"shift+alt+[IntlBackslash]","command":"editor.action.autoFix","when":"textInputFocus && !editorReadonly && supportedCodeAction =~ /(\\s|^)quickfix\\b/"},
+=======
+>>>>>>> Stashed changes
 {"key":"shift+alt+.","command":"editor.action.autoFix","when":"textInputFocus && !editorReadonly && supportedCodeAction =~ /(\\s|^)quickfix\\b/"},
 {"key":"ctrl+shift+a","command":"editor.action.blockComment","when":"editorTextFocus && !editorReadonly"},
 {"key":"escape","command":"editor.action.cancelSelectionAnchor","when":"editorTextFocus && selectionAnchorSet"},
@@ -112,19 +121,31 @@
 {"key":"ctrl+up","command":"editor.action.goToTopHover","when":"editorHoverFocused"},
 {"key":"home","command":"editor.action.goToTopHover","when":"editorHoverFocused"},
 {"key":"escape","command":"editor.action.hideColorPicker","when":"standaloneColorPickerVisible"},
+<<<<<<< Updated upstream
 {"key":"ctrl+shift+[IntlBackslash]","command":"editor.action.inPlaceReplace.down","when":"editorTextFocus && !editorReadonly"},
 {"key":"ctrl+shift+.","command":"editor.action.inPlaceReplace.down","when":"editorTextFocus && !editorReadonly"},
 {"key":"ctrl+[IntlBackslash]","command":"editor.action.inPlaceReplace.up","when":"editorTextFocus && !editorReadonly"},
+=======
+{"key":"ctrl+shift+.","command":"editor.action.inPlaceReplace.down","when":"editorTextFocus && !editorReadonly"},
+>>>>>>> Stashed changes
 {"key":"ctrl+shift+,","command":"editor.action.inPlaceReplace.up","when":"editorTextFocus && !editorReadonly"},
 {"key":"ctrl+]","command":"editor.action.indentLines","when":"editorTextFocus && !editorReadonly"},
 {"key":"alt+]","command":"editor.action.inlineSuggest.showNext","when":"inlineSuggestionVisible && !editorReadonly"},
 {"key":"alt+[","command":"editor.action.inlineSuggest.showPrevious","when":"inlineSuggestionVisible && !editorReadonly"},
 {"key":"enter","command":"editor.action.insertColorWithStandaloneColorPicker","when":"standaloneColorPickerFocused"},
+<<<<<<< Updated upstream
 {"key":"ctrl+shift+up","command":"editor.action.insertCursorAbove","when":"editorTextFocus"},
 {"key":"shift+alt+up","command":"editor.action.insertCursorAbove","when":"editorTextFocus"},
 {"key":"shift+alt+i","command":"editor.action.insertCursorAtEndOfEachLineSelected","when":"editorTextFocus"},
 {"key":"ctrl+shift+down","command":"editor.action.insertCursorBelow","when":"editorTextFocus"},
 {"key":"shift+alt+down","command":"editor.action.insertCursorBelow","when":"editorTextFocus"},
+=======
+{"key":"shift+alt+up","command":"editor.action.insertCursorAbove","when":"editorTextFocus"},
+{"key":"ctrl+shift+up","command":"editor.action.insertCursorAbove","when":"editorTextFocus"},
+{"key":"shift+alt+i","command":"editor.action.insertCursorAtEndOfEachLineSelected","when":"editorTextFocus"},
+{"key":"shift+alt+down","command":"editor.action.insertCursorBelow","when":"editorTextFocus"},
+{"key":"ctrl+shift+down","command":"editor.action.insertCursorBelow","when":"editorTextFocus"},
+>>>>>>> Stashed changes
 {"key":"ctrl+enter","command":"editor.action.insertLineAfter","when":"editorTextFocus && !editorReadonly"},
 {"key":"ctrl+shift+enter","command":"editor.action.insertLineBefore","when":"editorTextFocus && !editorReadonly"},
 {"key":"ctrl+shift+\\","command":"editor.action.jumpToBracket","when":"editorTextFocus"},
@@ -279,11 +300,18 @@
 {"key":"enter","command":"workbench.action.chat.submit","when":"chatInputHasSendableContent && chatSessionOptionsValid && inChatInput && !chatInputBlocked && !chatSessionRequestInProgress && !chatTranscriptProgressActive && !editorHoverFocused && !withinEditSessionDiff || chatInputHasSendableContent && chatSessionOptionsValid && inChatInput && !chatInputBlocked && !chatTranscriptProgressActive && !editorHoverFocused && !withinEditSessionDiff && chatEditingSentRequest == 's'"},
 {"key":"ctrl+enter","command":"workbench.action.chat.submitWithCodebase","when":"chatInputHasText && inChatInput && !chatSessionRequestInProgress && !chatTranscriptProgressActive"},
 {"key":"shift+alt+enter","command":"workbench.action.chat.submitWithoutDispatching","when":"chatInputHasText && inChatInput && !chatSessionRequestInProgress && !chatTranscriptProgressActive && chatAgentKind == 'ask'"},
+<<<<<<< Updated upstream
 {"key":"ctrl+escape","command":"workbench.action.collapseVisibleComments","when":"commentWidgetVisible && editorFocus"},
+=======
+>>>>>>> Stashed changes
 {"key":"alt+f5","command":"workbench.action.editor.nextChange","when":"editorTextFocus && !textCompareEditorActive && quickDiffDecorationCount != '0'"},
 {"key":"shift+alt+f5","command":"workbench.action.editor.previousChange","when":"editorTextFocus && !textCompareEditorActive && quickDiffDecorationCount != '0'"},
 {"key":"shift+escape","command":"workbench.action.hideComment","when":"commentEditorFocused || commentFocused"},
 {"key":"escape","command":"workbench.action.hideComment","when":"commentEditorFocused || commentFocused"},
+<<<<<<< Updated upstream
+=======
+{"key":"alt+backspace","command":"workbench.action.hideComment","when":"commentWidgetVisible && editorFocus"},
+>>>>>>> Stashed changes
 {"key":"ctrl+right","command":"editor.action.inlineSuggest.acceptNextWord","when":"cursorBeforeGhostText && inlineSuggestionVisible && !accessibilityModeEnabled && !editorReadonly"},
 {"key":"alt+f8","command":"testing.goToNextMessage","when":"editorFocus && testing.isPeekVisible"},
 {"key":"shift+alt+f8","command":"testing.goToPreviousMessage","when":"editorFocus && testing.isPeekVisible"},
@@ -358,9 +386,14 @@
 {"key":"ctrl+shift+l","command":"addCursorsAtSearchResults","when":"fileMatchOrMatchFocus && searchViewletVisible"},
 {"key":"escape","command":"agentSession.exitAgentSessionProjection","when":"chatInAgentSessionProjection && chatIsEnabled"},
 {"key":"ctrl+shift+space","command":"agentsVoice.pushToTalk","when":"agentsVoiceEntitled && agentsVoiceWidgetFocused && chatIsEnabled && config.agents.voice.enabled && !inputFocus || agentsVoiceWidgetFocused && chatIsEnabled && config.agents.voice.enabled && !inputFocus && config.agents.voice.useBYOKVoiceModel =~ /\\S/"},
+<<<<<<< Updated upstream
 {"key":"ctrl+shift+space","command":"agentsVoice.startVoiceInChat","when":"agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton || chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceEntitled && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/"},
 {"key":"ctrl+shift+;","command":"breadcrumbs.focus","when":"breadcrumbsPossible && breadcrumbsVisible"},
 {"key":"ctrl+shift+[IntlBackslash]","command":"breadcrumbs.focusAndSelect","when":"breadcrumbsPossible && breadcrumbsVisible"},
+=======
+{"key":"ctrl+shift+space","command":"agentsVoice.startVoiceInChat","when":"agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton || chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.agents.voice.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !chatSpeechToTextConfigured && !config.agents.voice.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && !config.dictation.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceEntitled && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !chatSpeechToTextConfigured && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && !config.agents.voice.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && !config.dictation.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.agents.voice.showButton && !config.dictation.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.agents.voice.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !chatSpeechToTextConfigured && !config.agents.voice.showButton && !config.dictation.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !chatSpeechToTextConfigured && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !chatSpeechToTextConfigured && !config.agents.voice.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && !config.dictation.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !agentsVoiceEntitled && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !agentsVoiceEntitled && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !agentsVoiceEntitled && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.agents.voice.showButton && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceEntitled && !chatSpeechToTextConfigured && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceEntitled && !config.agents.voice.showButton && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !chatSpeechToTextConfigured && !config.agents.voice.showButton && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && !config.agents.voice.showButton && !config.dictation.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && !config.agents.voice.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && !config.dictation.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.agents.voice.showButton && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.agents.voice.showButton && !config.dictation.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !chatSpeechToTextConfigured && !config.agents.voice.showButton && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !chatSpeechToTextConfigured && !config.agents.voice.showButton && !config.dictation.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !agentsVoiceEntitled && !chatSpeechToTextConfigured && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !agentsVoiceEntitled && !chatSpeechToTextConfigured && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !agentsVoiceEntitled && !config.agents.voice.showButton && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && !config.agents.voice.showButton && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceEntitled && !chatSpeechToTextConfigured && !config.agents.voice.showButton && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && !config.agents.voice.showButton && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/"},
+{"key":"ctrl+shift+;","command":"breadcrumbs.focus","when":"breadcrumbsPossible && breadcrumbsVisible"},
+>>>>>>> Stashed changes
 {"key":"ctrl+shift+.","command":"breadcrumbs.focusAndSelect","when":"breadcrumbsPossible && breadcrumbsVisible"},
 {"key":"ctrl+right","command":"breadcrumbs.focusNext","when":"breadcrumbsActive && breadcrumbsVisible"},
 {"key":"right","command":"breadcrumbs.focusNext","when":"breadcrumbsActive && breadcrumbsVisible"},
@@ -371,7 +404,10 @@
 {"key":"ctrl+enter","command":"breadcrumbs.revealFocusedFromTreeAside","when":"breadcrumbsActive && breadcrumbsVisible && listFocus && !inputFocus && !treestickyScrollFocused"},
 {"key":"down","command":"breadcrumbs.selectFocused","when":"breadcrumbsActive && breadcrumbsVisible"},
 {"key":"enter","command":"breadcrumbs.selectFocused","when":"breadcrumbsActive && breadcrumbsVisible"},
+<<<<<<< Updated upstream
 {"key":"ctrl+shift+[IntlBackslash]","command":"breadcrumbs.toggleToOn","when":"!config.breadcrumbs.enabled"},
+=======
+>>>>>>> Stashed changes
 {"key":"ctrl+shift+.","command":"breadcrumbs.toggleToOn","when":"!config.breadcrumbs.enabled"},
 {"key":"ctrl+down","command":"chat.action.focus","when":"inChat && inChatInput && quickChatHasFocus"},
 {"key":"ctrl+c","command":"chat.inlineResourceAnchor.copyResource","when":"chatAttachmentResource"},
@@ -547,6 +583,7 @@
 {"key":"enter","command":"problems.action.open","when":"problemFocus"},
 {"key":"ctrl+enter","command":"problems.action.openToSide","when":"problemFocus"},
 {"key":"ctrl+.","command":"problems.action.showQuickFixes","when":"problemFocus"},
+<<<<<<< Updated upstream
 {"key":"ctrl+shift+alt+enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
 {"key":"ctrl+shift+enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
 {"key":"shift+alt+enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
@@ -581,6 +618,66 @@
 {"key":"alt+up","command":"quickInput.previousSeparatorWithQuickAccessFallback","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
 {"key":"space","command":"quickInput.toggleCheckbox","when":"inQuickInput && !inputFocus && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickTree'"},
 {"key":"ctrl+space","command":"quickInput.toggleHover","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+=======
+{"key":"ctrl+alt+meta+enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
+{"key":"ctrl+alt+enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
+{"key":"ctrl+meta+enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
+{"key":"ctrl+enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
+{"key":"shift+alt+meta+enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
+{"key":"shift+meta+enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
+{"key":"shift+alt+enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
+{"key":"shift+enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
+{"key":"alt+meta+enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
+{"key":"meta+enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
+{"key":"alt+enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
+{"key":"enter","command":"quickInput.accept","when":"inQuickInput && quickInputType != 'quickWidget'"},
+{"key":"ctrl+alt+meta+home","command":"quickInput.first","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+meta+home","command":"quickInput.first","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"alt+meta+home","command":"quickInput.first","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"meta+home","command":"quickInput.first","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+alt+meta+escape","command":"quickInput.hide","when":"inQuickInput"},
+{"key":"ctrl+alt+escape","command":"quickInput.hide","when":"inQuickInput"},
+{"key":"ctrl+meta+escape","command":"quickInput.hide","when":"inQuickInput"},
+{"key":"ctrl+escape","command":"quickInput.hide","when":"inQuickInput"},
+{"key":"alt+meta+escape","command":"quickInput.hide","when":"inQuickInput"},
+{"key":"meta+escape","command":"quickInput.hide","when":"inQuickInput"},
+{"key":"alt+escape","command":"quickInput.hide","when":"inQuickInput"},
+{"key":"escape","command":"quickInput.hide","when":"inQuickInput"},
+{"key":"ctrl+alt+meta+end","command":"quickInput.last","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+meta+end","command":"quickInput.last","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"alt+meta+end","command":"quickInput.last","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"meta+end","command":"quickInput.last","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"meta+down","command":"quickInput.next","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"down","command":"quickInput.next","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+alt+meta+down","command":"quickInput.nextSeparator","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+meta+down","command":"quickInput.nextSeparator","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+alt+down","command":"quickInput.nextSeparator","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+down","command":"quickInput.nextSeparatorWithQuickAccessFallback","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+alt+meta+pagedown","command":"quickInput.pageNext","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+alt+pagedown","command":"quickInput.pageNext","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+meta+pagedown","command":"quickInput.pageNext","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+pagedown","command":"quickInput.pageNext","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"alt+meta+pagedown","command":"quickInput.pageNext","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"meta+pagedown","command":"quickInput.pageNext","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"alt+pagedown","command":"quickInput.pageNext","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"pagedown","command":"quickInput.pageNext","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+alt+meta+pageup","command":"quickInput.pagePrevious","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+alt+pageup","command":"quickInput.pagePrevious","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+meta+pageup","command":"quickInput.pagePrevious","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+pageup","command":"quickInput.pagePrevious","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"alt+meta+pageup","command":"quickInput.pagePrevious","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"meta+pageup","command":"quickInput.pagePrevious","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"alt+pageup","command":"quickInput.pagePrevious","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"pageup","command":"quickInput.pagePrevious","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"meta+up","command":"quickInput.previous","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"up","command":"quickInput.previous","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+alt+meta+up","command":"quickInput.previousSeparator","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+meta+up","command":"quickInput.previousSeparator","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+alt+up","command":"quickInput.previousSeparator","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"ctrl+up","command":"quickInput.previousSeparatorWithQuickAccessFallback","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+{"key":"space","command":"quickInput.toggleCheckbox","when":"inQuickInput && !inputFocus && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickTree'"},
+{"key":"meta+space","command":"quickInput.toggleHover","when":"inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"},
+>>>>>>> Stashed changes
 {"key":"space","command":"refactorPreview.toggleCheckedState","when":"listFocus && refactorPreview.enabled && !inputFocus && !treestickyScrollFocused"},
 {"key":"ctrl+alt+r","command":"revealFileInOS","when":"!editorFocus"},
 {"key":"enter","command":"revealReference","when":"listFocus && referenceSearchVisible && !inputFocus && !treeElementCanCollapse && !treeElementCanExpand && !treestickyScrollFocused"},
@@ -640,7 +737,11 @@
 {"key":"ctrl+; ctrl+shift+i","command":"testing.toggleInlineCoverage"},
 {"key":"ctrl+; ctrl+i","command":"testing.toggleInlineTestOutput"},
 {"key":"alt+h","command":"testing.toggleTestingPeekHistory","when":"testing.isPeekVisible"},
+<<<<<<< Updated upstream
 {"key":"alt+c","command":"toggleSearchCaseSensitive","when":"searchViewletFocus"},
+=======
+{"key":"alt+c","command":"toggleSearchCaseSensitive","when":"searchViewletFocus && !fileMatchOrFolderMatchFocus"},
+>>>>>>> Stashed changes
 {"key":"alt+c","command":"toggleSearchEditorCaseSensitive","when":"inSearchEditor && searchInputBoxFocus"},
 {"key":"alt+l","command":"toggleSearchEditorContextLines","when":"inSearchEditor"},
 {"key":"alt+r","command":"toggleSearchEditorRegex","when":"inSearchEditor && searchInputBoxFocus"},
@@ -710,6 +811,10 @@
 {"key":"ctrl+k u","command":"workbench.action.closeUnmodifiedEditors"},
 {"key":"ctrl+shift+w","command":"workbench.action.closeWindow"},
 {"key":"alt+f4","command":"workbench.action.closeWindow"},
+<<<<<<< Updated upstream
+=======
+{"key":"ctrl+w","command":"workbench.action.closeWindow","when":"!editorIsOpen && !multipleEditorGroups"},
+>>>>>>> Stashed changes
 {"key":"alt+f5","command":"workbench.action.compareEditor.nextChange","when":"textCompareEditorVisible"},
 {"key":"ctrl+k shift+o","command":"workbench.action.compareEditor.openSide","when":"inDiffEditor"},
 {"key":"shift+alt+f5","command":"workbench.action.compareEditor.previousChange","when":"textCompareEditorVisible"},
@@ -726,12 +831,20 @@
 {"key":"ctrl+alt+v","command":"workbench.action.editorDictation.start","when":"editorDictation.inProgress && hasSpeechProvider && !editorReadonly || hasSpeechProvider && !editorReadonly && !speechToTextInProgress || chatIsEnabled && chatSpeechToTextConfigured && editorDictation.inProgress && !editorReadonly || chatIsEnabled && chatSpeechToTextConfigured && !editorReadonly && !speechToTextInProgress"},
 {"key":"ctrl+k p","command":"workbench.action.files.copyPathOfActiveFile"},
 {"key":"ctrl+n","command":"workbench.action.files.newUntitledFile"},
+<<<<<<< Updated upstream
 {"key":"ctrl+o","command":"workbench.action.files.openFile","when":"true"},
 {"key":"ctrl+o","command":"workbench.action.files.openFileFolder","when":"isMacNative && openFolderWorkspaceSupport"},
 {"key":"ctrl+k ctrl+o","command":"workbench.action.files.openFolder","when":"openFolderWorkspaceSupport"},
 {"key":"ctrl+o","command":"workbench.action.files.openFolderViaWorkspace","when":"!openFolderWorkspaceSupport && workbenchState == 'workspace'"},
 {"key":"ctrl+o","command":"workbench.action.files.openLocalFile","when":"remoteFileDialogVisible"},
 {"key":"ctrl+k ctrl+o","command":"workbench.action.files.openLocalFolder","when":"remoteFileDialogVisible"},
+=======
+{"key":"ctrl+o","command":"workbench.action.files.openFile","when":"false"},
+{"key":"ctrl+o","command":"workbench.action.files.openFileFolder","when":"isMacNative && openFolderWorkspaceSupport"},
+{"key":"ctrl+k ctrl+o","command":"workbench.action.files.openFolder","when":"openFolderWorkspaceSupport"},
+{"key":"ctrl+o","command":"workbench.action.files.openFolderViaWorkspace","when":"!openFolderWorkspaceSupport && workbenchState == 'workspace'"},
+{"key":"ctrl+o","command":"workbench.action.files.openLocalFileFolder","when":"remoteFileDialogVisible"},
+>>>>>>> Stashed changes
 {"key":"ctrl+k r","command":"workbench.action.files.revealActiveFileInWindows"},
 {"key":"ctrl+s","command":"workbench.action.files.save"},
 {"key":"ctrl+shift+s","command":"workbench.action.files.saveAs"},
@@ -783,7 +896,11 @@
 {"key":"ctrl+shift+n","command":"workbench.action.newWindow"},
 {"key":"ctrl+pagedown","command":"workbench.action.nextEditor"},
 {"key":"ctrl+k ctrl+pagedown","command":"workbench.action.nextEditorInGroup"},
+<<<<<<< Updated upstream
 {"key":"ctrl+shift+a","command":"workbench.action.openAgentsWindow","when":"chatHasCreatedSessionInAgentsWindow && config.chat.agent.enabled && editorReadonly && !accessibilityModeEnabled && !chatSetupDisabledInWorkspace && !chatSetupHidden && !isAuxiliaryWindow && !isSessionsWindow || chatHasCreatedSessionInAgentsWindow && config.chat.agent.enabled && !accessibilityModeEnabled && !chatSetupDisabledInWorkspace && !chatSetupHidden && !editorAreaFocus && !isAuxiliaryWindow && !isSessionsWindow","args":{"source":"keyboardShortcut"}},
+=======
+{"key":"ctrl+shift+a","command":"workbench.action.openAgentsWindow","when":"chatHasCreatedSessionInAgentsWindow && config.chat.agent.enabled && !accessibilityModeEnabled && !chatSetupDisabledInWorkspace && !chatSetupHidden && !isAuxiliaryWindow && !isSessionsWindow","args":{"source":"keyboardShortcut"}},
+>>>>>>> Stashed changes
 {"key":"ctrl+shift+alt+a","command":"workbench.action.openAgentsWindow","when":"accessibilityModeEnabled && chatHasCreatedSessionInAgentsWindow && config.chat.agent.enabled && !chatSetupDisabledInWorkspace && !chatSetupHidden && !isAuxiliaryWindow && !isSessionsWindow","args":{"source":"keyboardShortcut"}},
 {"key":"ctrl+n","command":"workbench.action.openChat","when":"chatIsEnabled && inChat && inChatEditor"},
 {"key":"alt+1","command":"workbench.action.openEditorAtIndex1"},
@@ -807,7 +924,10 @@
 {"key":"ctrl+shift+tab","command":"workbench.action.quickOpenLeastRecentlyUsedEditorInGroup","when":"!activeEditorGroupEmpty"},
 {"key":"ctrl+tab","command":"workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup","when":"!activeEditorGroupEmpty"},
 {"key":"ctrl+shift+alt+l","command":"workbench.action.quickchat.toggle","when":"chatIsEnabled"},
+<<<<<<< Updated upstream
 {"key":"ctrl+q","command":"workbench.action.quit"},
+=======
+>>>>>>> Stashed changes
 {"key":"ctrl+alt+o","command":"workbench.action.remote.showMenu"},
 {"key":"ctrl+shift+t","command":"workbench.action.reopenClosedEditor"},
 {"key":"ctrl+shift+h","command":"workbench.action.replaceInFiles","when":"!isSessionsWindow"},
@@ -860,8 +980,11 @@
 {"key":"ctrl+shift+c","command":"workbench.action.terminal.openNativeConsole","when":"!isSessionsWindow && !terminalFocus"},
 {"key":"ctrl+shift+v","command":"workbench.action.terminal.paste","when":"terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"},
 {"key":"f2","command":"workbench.action.terminal.renameActiveTab","when":"terminalHasBeenCreated && terminalTabsFocus && terminalTabsSingularSelection || terminalProcessSupported && terminalTabsFocus && terminalTabsSingularSelection"},
+<<<<<<< Updated upstream
 {"key":"ctrl+shift+left","command":"workbench.action.terminal.resizePaneLeft","when":"terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"},
 {"key":"ctrl+shift+right","command":"workbench.action.terminal.resizePaneRight","when":"terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"},
+=======
+>>>>>>> Stashed changes
 {"key":"ctrl+r","command":"workbench.action.terminal.runRecentCommand","when":"accessibilityModeEnabled && terminalFocus && terminalHasBeenCreated || accessibilityModeEnabled && terminalFocus && terminalProcessSupported || accessibilityModeEnabled && accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibilityModeEnabled && accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'"},
 {"key":"ctrl+alt+r","command":"workbench.action.terminal.runRecentCommand","when":"terminalFocus && terminalHasBeenCreated && !accessibilityModeEnabled || terminalFocus && terminalProcessSupported && !accessibilityModeEnabled"},
 {"key":"ctrl+shift+down","command":"workbench.action.terminal.scrollDown","when":"terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive"},
@@ -881,8 +1004,13 @@
 {"key":"shift+enter","command":"workbench.action.terminal.sendSequence","when":"config.terminal.integrated.enableWin32InputMode && terminalFocus && terminalShellIntegrationEnabled && !accessibilityModeEnabled && terminalShellType == 'pwsh'","args":{"text":"\u001b[24~c"}},
 {"key":"alt+up","command":"workbench.action.terminal.sendSequence","when":"terminalFocus","args":{"text":"\u001b[1;5A"}},
 {"key":"alt+down","command":"workbench.action.terminal.sendSequence","when":"terminalFocus","args":{"text":"\u001b[1;5B"}},
+<<<<<<< Updated upstream
 {"key":"alt+right","command":"workbench.action.terminal.sendSequence","when":"terminalFocus","args":{"text":"\u001b[1;5C"}},
 {"key":"alt+left","command":"workbench.action.terminal.sendSequence","when":"terminalFocus","args":{"text":"\u001b[1;5D"}},
+=======
+{"key":"alt+right","command":"workbench.action.terminal.sendSequence","when":"terminalFocus","args":{"text":"\u001bf"}},
+{"key":"alt+left","command":"workbench.action.terminal.sendSequence","when":"terminalFocus","args":{"text":"\u001bb"}},
+>>>>>>> Stashed changes
 {"key":"ctrl+alt+r","command":"workbench.action.terminal.sendSequence","when":"accessibilityModeEnabled && terminalFocus","args":{"text":"\u0012"}},
 {"key":"ctrl+alt+g","command":"workbench.action.terminal.sendSequence","when":"terminalFocus","args":{"text":"\u0007"}},
 {"key":"ctrl+backspace","command":"workbench.action.terminal.sendSequence","when":"terminalFocus","args":{"text":"\u0017"}},
@@ -1018,7 +1146,10 @@
 {"key":"ctrl+shift+n","command":"chatEditor.action.reject","when":"chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified"},
 {"key":"shift+delete","command":"deleteFile","when":"filesExplorerFocus && foldersViewVisible && !inputFocus"},
 {"key":"delete","command":"deleteFile","when":"filesExplorerFocus && foldersViewVisible && !explorerResourceMoveableToTrash && !inputFocus"},
+<<<<<<< Updated upstream
 {"key":"ctrl+shift+[IntlBackslash]","command":"editor.action.accessibleViewGoToSymbol","when":"accessibilityHelpIsShown && accessibleViewGoToSymbolSupported || accessibleViewGoToSymbolSupported && accessibleViewIsShown"},
+=======
+>>>>>>> Stashed changes
 {"key":"ctrl+shift+.","command":"editor.action.accessibleViewGoToSymbol","when":"accessibilityHelpIsShown && accessibleViewGoToSymbolSupported || accessibleViewGoToSymbolSupported && accessibleViewIsShown"},
 {"key":"ctrl+shift+o","command":"editor.action.accessibleViewGoToSymbol","when":"accessibilityHelpIsShown && accessibleViewGoToSymbolSupported || accessibleViewGoToSymbolSupported && accessibleViewIsShown"},
 {"key":"ctrl+shift+alt+g","command":"editor.action.announceCursorPosition","when":"accessibilityModeEnabled && editorTextFocus"},
@@ -1047,15 +1178,28 @@
 {"key":"f11","command":"workbench.action.debug.stepInto","when":"debugState != 'inactive'"},
 {"key":"alt+down","command":"workbench.action.navigateModalEditorNext","when":"editorPartModal && editorPartModalNavigation"},
 {"key":"alt+up","command":"workbench.action.navigateModalEditorPrevious","when":"editorPartModal && editorPartModalNavigation"},
+<<<<<<< Updated upstream
 {"key":"escape","command":"imageCarousel.cancelMarkUp","when":"imageCarouselMarkingUp"},
+=======
+{"key":"escape","command":"imageCarousel.finishMarkUp","when":"imageCarouselMarkingUp"},
+>>>>>>> Stashed changes
 {"key":"shift+escape","command":"closeReferenceSearch","when":"editorTextFocus && referenceSearchVisible && !config.editor.stablePeek || referenceSearchVisible && !config.editor.stablePeek && !inputFocus"},
 {"key":"escape","command":"closeReferenceSearch","when":"editorTextFocus && referenceSearchVisible && !config.editor.stablePeek || referenceSearchVisible && !config.editor.stablePeek && !inputFocus"},
 {"key":"left","command":"list.stickyScroll.collapse","when":"treestickyScrollFocused"},
 {"key":"enter","command":"list.stickyScrollselect","when":"treestickyScrollFocused"},
 {"key":"space","command":"list.stickyScrolltoggleExpand","when":"treestickyScrollFocused"},
 {"key":"escape","command":"notifications.hideList","when":"notificationCenterVisible"},
+<<<<<<< Updated upstream
 {"key":"ctrl+alt+right","command":"quickInput.acceptInBackground","when":"cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'"},
 {"key":"ctrl+right","command":"quickInput.acceptInBackground","when":"cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'"},
+=======
+{"key":"ctrl+alt+meta+right","command":"quickInput.acceptInBackground","when":"cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'"},
+{"key":"ctrl+alt+right","command":"quickInput.acceptInBackground","when":"cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'"},
+{"key":"ctrl+meta+right","command":"quickInput.acceptInBackground","when":"cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'"},
+{"key":"ctrl+right","command":"quickInput.acceptInBackground","when":"cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'"},
+{"key":"alt+meta+right","command":"quickInput.acceptInBackground","when":"cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'"},
+{"key":"meta+right","command":"quickInput.acceptInBackground","when":"cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'"},
+>>>>>>> Stashed changes
 {"key":"alt+right","command":"quickInput.acceptInBackground","when":"cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'"},
 {"key":"right","command":"quickInput.acceptInBackground","when":"cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'"},
 {"key":"ctrl+alt+c","command":"workbench.action.browser.addElementCommentToChat","when":"browserHasUrl && chatIsEnabled && !browserHasError && activeEditor == 'workbench.editor.browser'","args":{"continuous":true,"mode":"comment","highlightFocusedElement":true}},
@@ -1070,10 +1214,18 @@
 {"key":"ctrl+e","command":"workbench.action.quickOpenNavigateNextInFilePicker","when":"inFilesPicker && inQuickOpen"},
 {"key":"ctrl+p","command":"workbench.action.quickOpenNavigateNextInFilePicker","when":"inFilesPicker && inQuickOpen"},
 {"key":"ctrl+r","command":"workbench.action.quickOpenNavigateNextInRecentFilesPicker","when":"inQuickOpen && inRecentFilesPicker"},
+<<<<<<< Updated upstream
+=======
+{"key":"ctrl+q","command":"workbench.action.quickOpenNavigateNextInViewPicker","when":"inQuickOpen && inViewsPicker"},
+>>>>>>> Stashed changes
 {"key":"ctrl+shift+tab","command":"workbench.action.quickOpenNavigatePreviousInEditorPicker","when":"inEditorsPicker && inQuickOpen"},
 {"key":"ctrl+shift+e","command":"workbench.action.quickOpenNavigatePreviousInFilePicker","when":"inFilesPicker && inQuickOpen"},
 {"key":"ctrl+shift+p","command":"workbench.action.quickOpenNavigatePreviousInFilePicker","when":"inFilesPicker && inQuickOpen"},
 {"key":"ctrl+shift+r","command":"workbench.action.quickOpenNavigatePreviousInRecentFilesPicker","when":"inQuickOpen && inRecentFilesPicker"},
+<<<<<<< Updated upstream
+=======
+{"key":"ctrl+shift+q","command":"workbench.action.quickOpenNavigatePreviousInViewPicker","when":"inQuickOpen && inViewsPicker"},
+>>>>>>> Stashed changes
 {"key":"ctrl+r","command":"workbench.action.reloadWindow","when":"isDevelopment"},
 {"key":"ctrl+shift+f","command":"workbench.action.terminal.searchWorkspace","when":"terminalFocus && terminalProcessSupported && terminalTextSelected"},
 {"key":"ctrl+shift+i","command":"workbench.action.toggleDevTools","when":"isDevelopment"},
@@ -1110,5 +1262,13 @@
 {"key":"up","command":"selectPrevCodeAction","when":"codeActionMenuVisible","weight":1100},
 {"key":"space","command":"toggleSectionCodeAction","when":"codeActionMenuVisible && !codeActionMenuFilterFocused","weight":1100},
 {"key":"escape","command":"clearFilterCodeActionWidget","when":"codeActionMenuFilterFocused && codeActionMenuVisible","weight":1101},
+<<<<<<< Updated upstream
 {"key":"escape","command":"diffEditor.exitCompareMove","when":"comparingMovedCode","weight":10000}
+=======
+{"key":"escape","command":"diffEditor.exitCompareMove","when":"comparingMovedCode","weight":10000},
+{"key":"ctrl+q","command":"workbench.action.quit"},
+{"key":"shift+insert","command":"workbench.action.terminal.pasteSelection","when":"terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"},
+{"key":"ctrl+shift+left","command":"workbench.action.terminal.resizePaneLeft","when":"terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"},
+{"key":"ctrl+shift+right","command":"workbench.action.terminal.resizePaneRight","when":"terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"}
+>>>>>>> Stashed changes
 ]

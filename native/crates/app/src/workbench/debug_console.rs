@@ -515,7 +515,7 @@ impl Workbench {
             .flex()
             .flex_col()
             .track_focus(&self.debug_console.focus)
-            .font_family("Menlo")
+            .font_family(super::editor_view::monospace_font())
             .text_size(px(font_size))
             .line_height(px(line_height))
             .child(tree)

@@ -18,6 +18,10 @@ use crate::menus::{MenuAction, MenuId, menu_group_actions};
 use crate::suggest::CompletionItem;
 use crate::symbol_icons::completion_kind_icon;
 
+<<<<<<< Updated upstream
+=======
+const EDITOR_FONT_SIZE: f32 = 12.;
+>>>>>>> Stashed changes
 /// cornerRadius-large.
 const RADIUS: f32 = 8.;
 /// `getLayoutInfo`: the default size shows 12 items; the widget keeps 22px from the window's edges.
@@ -432,8 +436,13 @@ impl Workbench {
             .rounded(px(RADIUS))
             .bg(self.color("editorSuggestWidget.background"))
             .text_color(self.foreground_or("editorSuggestWidget.foreground"))
+<<<<<<< Updated upstream
             .font_family(font.family)
             .text_size(px(font.size))
+=======
+            .font_family(super::editor_view::monospace_font())
+            .text_size(px(EDITOR_FONT_SIZE))
+>>>>>>> Stashed changes
             .line_height(px(item_height))
             .cursor_default()
             .occlude()
@@ -641,7 +650,11 @@ impl Workbench {
                         // holds as many characters as fit left of the borders, padding and close button (299px at 330).
                         let columns = ((width - 2. * border - 5. - 24.) / char_width).floor().max(1.) as usize;
                         let lines = break_all(&detail, columns).into_iter().map(|line| div().whitespace_nowrap().child(line));
+<<<<<<< Updated upstream
                         div().font_family(font.family).opacity(0.7).mr(px(24.)).pl(px(5.)).pt(px(4.)).pb(px(if has_docs { 12. } else { 4. })).children(lines)
+=======
+                        div().font_family(super::editor_view::monospace_font()).opacity(0.7).mr(px(24.)).pl(px(5.)).pt(px(4.)).pb(px(if has_docs { 12. } else { 4. })).children(lines)
+>>>>>>> Stashed changes
                     }))
                     .children(docs),
             ), cx).flex_1());
